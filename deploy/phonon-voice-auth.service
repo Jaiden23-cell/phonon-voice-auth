@@ -1,0 +1,25 @@
+# Example systemd unit for Azula.
+# Copy to /etc/systemd/system/phonon-voice-auth.service and adjust paths/user.
+[Unit]
+Description=Phonon voice auth service (Better Auth + SQLite)
+After=network.target
+
+[Service]
+Type=simple
+User=phonon
+WorkingDirectory=/opt/phonon-voice-auth
+EnvironmentFile=/opt/phonon-voice-auth/.env
+ExecStart=/usr/bin/node server/server.js
+Restart=on-failure
+RestartSec=3
+# Graceful shutdown: server.js flushes and closes SQLite on SIGTERM.
+KillSignal=SIGTERM
+TimeoutStopSec=10
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/opt/phonon-voice-auth/data
+
+[Install]
+WantedBy=multi-user.target
