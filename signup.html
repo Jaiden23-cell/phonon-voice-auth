@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign in · Phonon 31M</title>
+<meta name="description" content="Create a Phonon account or sign in with GitHub or email.">
+<meta name="turnstile-site-key" content="">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232238D8'/%3E%3Cg stroke='%23E9EDE6' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M8 13v6M13 9v14M18 6v20M23 11v10M28 14v4'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preload" href="/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/signup.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="/">Phonon 31M</a>
+  <a class="back" href="/">Back to the voice</a>
+</header>
+
+<main class="auth-main">
+  <section class="auth-intro">
+    <h1>Your voice, <em>signed&nbsp;in.</em></h1>
+    <p class="lede">Use GitHub or an email address. New accounts work right away.</p>
+    <ul class="points">
+      <li><span class="dot" aria-hidden="true"></span>GitHub needs a verified primary email.</li>
+      <li><span class="dot" aria-hidden="true"></span>Passwords need at least 8 characters.</li>
+      <li><span class="dot" aria-hidden="true"></span>One quick human check keeps bots out.</li>
+    </ul>
+  </section>
+
+  <section class="auth-card" aria-label="Sign in or create an account">
+    <!-- Shown when a session already exists -->
+    <div id="signedInPanel" class="signed-in" hidden>
+      <p class="eyebrow">Signed in</p>
+      <p class="signed-name" id="signedName"></p>
+      <p class="signed-email" id="signedEmail"></p>
+      <div class="signed-actions">
+        <a class="btn btn-primary" href="/">Go to the voice</a>
+        <button type="button" class="btn btn-ghost" id="signOutBtn">Sign out</button>
+      </div>
+    </div>
+
+    <!-- Auth form -->
+    <div id="authPanel">
+      <div class="card-head">
+        <h2 id="authTitle">Create your account</h2>
+        <p class="card-sub" id="authSub">Start with GitHub, or use an email and password.</p>
+      </div>
+
+      <button type="button" class="btn btn-github" id="githubBtn">
+        <svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+        <span id="githubLabel">Continue with GitHub</span>
+      </button>
+
+      <div class="divider" role="separator"><span>or use email</span></div>
+
+      <div class="mode-tabs" role="tablist" aria-label="Sign up or sign in">
+        <button type="button" class="mode-tab on" id="tabSignup" role="tab" aria-selected="true" aria-controls="authForm">Create account</button>
+        <button type="button" class="mode-tab" id="tabSignin" role="tab" aria-selected="false" aria-controls="authForm">Sign in</button>
+      </div>
+
+      <form id="authForm" novalidate>
+        <div class="field" id="nameField">
+          <label for="name">Name</label>
+          <input id="name" name="name" type="text" autocomplete="name" maxlength="120" placeholder="Ada Lovelace">
+        </div>
+        <div class="field">
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" autocomplete="email" inputmode="email" maxlength="254" placeholder="you@example.com" required>
+        </div>
+        <div class="field">
+          <label for="password">Password</label>
+          <input id="password" name="password" type="password" autocomplete="new-password" minlength="8" maxlength="128" placeholder="At least 8 characters" required>
+          <p class="hint" id="passwordHint">At least 8 characters.</p>
+        </div>
+
+        <div class="turnstile-wrap">
+          <div id="turnstileWidget" class="turnstile-widget"></div>
+          <p class="turnstile-note" id="turnstileNote" hidden></p>
+        </div>
+
+        <p class="form-error" id="formError" role="alert" hidden></p>
+
+        <button type="submit" class="btn btn-primary btn-submit" id="submitBtn">
+          <span class="spinner" aria-hidden="true" hidden></span>
+          <span id="submitLabel">Create account</span>
+        </button>
+      </form>
+
+      <p class="fineprint">We only use your email to sign you in. No marketing mail.</p>
+    </div>
+  </section>
+</main>
+
+<script src="/auth-config.js"></script>
+<script src="/vendor/better-auth-client.js"></script>
+<script src="/signup.js"></script>
+</body>
+</html>
