@@ -8,15 +8,21 @@ import { fetchGitHubUserInfo } from "./github.js";
 //   /sign-in/social  GitHub sign-in start (all social providers)
 export const CAPTCHA_ENDPOINTS = ["/sign-up/email", "/sign-in/email", "/sign-in/social"];
 
-// Builds the Better Auth options object. Exported so the browser client and
-// tests can rely on the same configuration shape. The server passes the
-// opened SQLite handle.
-export function createAuthOptions(env, db, overrides = {}) {
+// Browser origins allowed to make session-authenticated requests.
+export function buildTrustedOrigins(env) {
   const trustedOrigins = new Set([env.BETTER_AUTH_URL, ...(env.TRUSTED_ORIGINS || [])]);
   if (env.NODE_ENV !== "production") {
     trustedOrigins.add("http://localhost:8091");
     trustedOrigins.add("http://127.0.0.1:8091");
   }
+  return [...trustedOrigins];
+}
+
+// Builds the Better Auth options object. Exported so the browser client and
+// tests can rely on the same configuration shape. The server passes the
+// opened SQLite handle.
+export function createAuthOptions(env, db, overrides = {}) {
+  const trustedOrigins = buildTrustedOrigins(env);
 
   const socialProviders = {};
   if (env.GITHUB_CLIENT_ID && env.GITHUB_CLIENT_SECRET) {
@@ -37,7 +43,7 @@ export function createAuthOptions(env, db, overrides = {}) {
     secret: env.BETTER_AUTH_SECRET,
     baseURL: env.BETTER_AUTH_URL,
     basePath: "/api/auth",
-    trustedOrigins: [...trustedOrigins],
+    trustedOrigins,
     emailAndPassword: {
       enabled: true,
       autoSignIn: true,

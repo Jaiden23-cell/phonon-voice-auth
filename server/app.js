@@ -3,6 +3,9 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { Hono } from "hono";
 import { createSignupRateLimiter, getClientIp } from "./rate-limit.js";
+import { createApiKeyStore } from "./api-keys.js";
+import { createV1App } from "./v1.js";
+import { createKeysApp } from "./keys-api.js";
 
 const DEFAULT_STATIC_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 
@@ -15,6 +18,14 @@ const PUBLIC_FILES = {
   "/signup.html": { file: "signup.html", type: "text/html; charset=utf-8" },
   "/signup.css": { file: "signup.css", type: "text/css; charset=utf-8" },
   "/signup.js": { file: "signup.js", type: "text/javascript; charset=utf-8" },
+  "/account": { file: "account.html", type: "text/html; charset=utf-8" },
+  "/account.html": { file: "account.html", type: "text/html; charset=utf-8" },
+  "/account.css": { file: "account.css", type: "text/css; charset=utf-8" },
+  "/account.js": { file: "account.js", type: "text/javascript; charset=utf-8" },
+  "/docs": { file: "docs.html", type: "text/html; charset=utf-8" },
+  "/docs.html": { file: "docs.html", type: "text/html; charset=utf-8" },
+  "/docs.css": { file: "docs.css", type: "text/css; charset=utf-8" },
+  "/docs.js": { file: "docs.js", type: "text/javascript; charset=utf-8" },
   "/style.css": { file: "style.css", type: "text/css; charset=utf-8" },
   "/app.js": { file: "app.js", type: "text/javascript; charset=utf-8" },
   "/config.js": { file: "config.js", type: "text/javascript; charset=utf-8" },
@@ -29,9 +40,21 @@ const PUBLIC_FILES = {
 
 // Creates the HTTP app. `auth` is a Better Auth instance, `db` the SQLite
 // handle, `env` the loaded environment.
-export function createApp({ auth, db, env, staticDir = DEFAULT_STATIC_DIR, rateLimiter }) {
+export function createApp({
+  auth,
+  db,
+  env,
+  staticDir = DEFAULT_STATIC_DIR,
+  rateLimiter,
+  keyStore,
+  fetchImpl,
+  now,
+  ffmpegAvailable,
+  ffmpegPath,
+}) {
   const app = new Hono();
   const limiter = rateLimiter ?? createSignupRateLimiter(db);
+  const keys = keyStore ?? createApiKeyStore(db, now ? { now } : {});
 
   app.get("/health", (c) =>
     c.json({
@@ -93,6 +116,16 @@ export function createApp({ auth, db, env, staticDir = DEFAULT_STATIC_DIR, rateL
   // Better Auth handler handles /api/auth/*, including the OAuth callback.
   app.on(["GET", "POST"], "/api/auth/*", (c) => auth.handler(c.req.raw));
   app.on(["GET", "POST"], "/api/auth", (c) => auth.handler(c.req.raw));
+
+  // Authenticated OpenAI-compatible speech API: /v1/models, /v1/voices,
+  // /v1/audio/speech (Bearer sk-phonon-... key).
+  app.route(
+    "/v1",
+    createV1App({ env, keyStore: keys, fetchImpl, now, ffmpegAvailable, ffmpegPath }),
+  );
+
+  // Account API key management: /api/keys (Better Auth session, same-origin).
+  app.route("/api/keys", createKeysApp({ auth, env, keyStore: keys }));
 
   // Public static frontend for local development and self-hosted previews. On
   // Vercel the static files are served by the platform and only /api/auth/*
