@@ -1,5 +1,10 @@
 // Reads and normalizes environment variables. No secrets are ever logged.
 
+function positiveInt(value, fallback) {
+  const n = Number(value);
+  return Number.isFinite(n) && n > 0 ? Math.floor(n) : fallback;
+}
+
 export function loadEnv(source = process.env) {
   const env = {
     NODE_ENV: source.NODE_ENV || "development",
@@ -18,6 +23,12 @@ export function loadEnv(source = process.env) {
       .map((s) => s.trim().replace(/\/+$/, ""))
       .filter(Boolean),
     AUTO_MIGRATE: String(source.AUTO_MIGRATE ?? "true").toLowerCase() !== "false",
+    // Authenticated speech API (OpenAI-compatible /v1).
+    VOICE_BACKEND_URL: (source.VOICE_BACKEND_URL || "http://127.0.0.1:8082").replace(/\/+$/, ""),
+    VOICE_TIMEOUT_MS: positiveInt(source.VOICE_TIMEOUT_MS, 120000),
+    API_KEY_RATE_LIMIT: positiveInt(source.API_KEY_RATE_LIMIT, 60),
+    API_KEY_RATE_WINDOW_MS: positiveInt(source.API_KEY_RATE_WINDOW_MS, 60000),
+    FFMPEG_PATH: source.FFMPEG_PATH || "ffmpeg",
   };
   return env;
 }
