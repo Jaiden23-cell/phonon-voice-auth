@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phonon 31M</title>
+<meta name="description" content="Type a line, pick a voice, and hear it spoken. Each word lights up as it is heard.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232238D8'/%3E%3Cg stroke='%23E9EDE6' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M8 13v6M13 9v14M18 6v20M23 11v10M28 14v4'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preload" href="/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">Phonon 31M</div>
+  <div class="top-right">
+    <div class="status" id="status" role="status"><i aria-hidden="true"></i><span id="statusText">connecting</span></div>
+    <nav class="account-nav" id="accountNav" aria-label="Account"><a class="account-link" href="/signup">Sign in</a></nav>
+  </div>
+</header>
+
+<main>
+  <section class="intro">
+    <p class="lede">Type a line. Press speak. Watch each word land as the sound is made.</p>
+    <p class="samples">
+      <span>Or try</span>
+      <button type="button" class="sample" data-text="Hello.">Hello.</button>
+      <button type="button" class="sample" data-text="The birch canoe slid on the smooth planks.">The birch canoe slid on the smooth planks.</button>
+      <button type="button" class="sample" data-text="Can you tell me what time it is?">Can you tell me what time it is?</button>
+    </p>
+  </section>
+
+  <section class="stage" aria-label="The line you speak">
+    <div class="score" id="score">
+      <textarea id="text" spellcheck="false" maxlength="1600" rows="1" aria-label="Text to speak">The birch canoe slid on the smooth planks.</textarea>
+      <div id="spoken" class="spoken" title="Click to edit the text"></div>
+    </div>
+    <canvas id="wave" class="wave" aria-hidden="true"></canvas>
+  </section>
+
+  <section class="controls">
+    <button type="button" id="speak" class="speak" disabled>Speak</button>
+
+    <div class="field voice-field">
+      <span class="label" id="voiceLabel">Voice</span>
+      <div class="voice-picker" id="voicePicker">
+        <button type="button" class="voice-trigger" id="voiceTrigger" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="voiceLabel voiceName" disabled>
+          <span class="voice-trigger-name" id="voiceName">Loading voices</span>
+          <svg class="chev" width="12" height="8" viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5 6 6.5 11 1.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <button type="button" class="voice-hear" id="voiceHear" aria-label="Hear this voice" title="Hear this voice" disabled>
+          <svg width="11" height="13" viewBox="0 0 11 13" aria-hidden="true"><path d="M1.5 1.4v10.2L9.8 6.5 1.5 1.4Z" fill="currentColor"/></svg>
+        </button>
+        <div class="voice-panel" id="voicePanel" hidden>
+          <div class="voice-search">
+            <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="6.8" cy="6.8" r="4.8" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="m10.4 10.4 4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+            <input id="voiceSearch" type="search" placeholder="Search voices" autocomplete="off" spellcheck="false" aria-label="Search voices">
+          </div>
+          <div class="voice-filters">
+            <div class="filter-row" role="group" aria-label="Gender">
+              <span class="filter-label" aria-hidden="true">Gender</span>
+              <div class="chips" id="genderChips">
+                <button type="button" class="chip on" data-gender="all" aria-pressed="true">All</button>
+                <button type="button" class="chip" data-gender="female" aria-pressed="false">Female</button>
+                <button type="button" class="chip" data-gender="male" aria-pressed="false">Male</button>
+              </div>
+            </div>
+            <div class="filter-row" role="group" aria-label="Style">
+              <span class="filter-label" aria-hidden="true">Style</span>
+              <div class="chips" id="styleChips">
+                <button type="button" class="chip on" data-style="all" aria-pressed="true">All</button>
+                <button type="button" class="chip" data-style="conversational" aria-pressed="false">Conversational</button>
+                <button type="button" class="chip" data-style="service" aria-pressed="false">Customer service</button>
+                <button type="button" class="chip" data-style="ads" aria-pressed="false">Ads &amp; social</button>
+                <button type="button" class="chip" data-style="characters" aria-pressed="false">Characters</button>
+              </div>
+            </div>
+            <p class="voice-count" id="voiceCount">37 voices</p>
+          </div>
+          <ul class="voice-list" id="voiceList" role="listbox" aria-labelledby="voiceLabel"></ul>
+          <p class="voice-empty" id="voiceEmpty" hidden>No voice matches these filters.</p>
+        </div>
+      </div>
+      <p class="note" id="voiceNote"></p>
+    </div>
+
+    <div class="field pace-field">
+      <span class="label" id="paceLabel">Pace</span>
+      <div class="paces" role="group" aria-labelledby="paceLabel">
+        <button type="button" data-speed="0.85">Slower</button>
+        <button type="button" data-speed="1" class="on">Natural</button>
+        <button type="button" data-speed="1.2">Quicker</button>
+      </div>
+    </div>
+  </section>
+
+  <p class="error" id="error" role="alert" hidden></p>
+
+  <section class="stats" aria-label="Timing for the last line">
+    <div><span class="label">first sound ready</span><b id="statFirst">–</b></div>
+    <div><span class="label">whole clip ready</span><b id="statTotal">–</b></div>
+    <div><span class="label">speed</span><b id="statSpeed">–</b></div>
+    <div><span class="label">voice</span><b id="statVoice">Delia</b></div>
+  </section>
+
+  <footer class="foot">
+    <p>Phonon 31M, made by Gradium, Apache 2.0. Runs on the Azula sandbox on one CPU core, with no GPU.</p>
+  </footer>
+</main>
+
+<script src="/config.js"></script>
+<script src="/app.js"></script>
+<script src="/vendor/better-auth-client.js" defer></script>
+<script src="/account-nav.js" defer></script>
+</body>
+</html>
