@@ -8,13 +8,17 @@
     ? window.BetterAuthClient.createAuthClient({ baseURL: "" })
     : null;
 
+  function link(href, text, className = "account-link") {
+    const a = document.createElement("a");
+    a.className = className;
+    a.href = href;
+    a.textContent = text;
+    return a;
+  }
+
   function renderSignedOut() {
     nav.innerHTML = "";
-    const link = document.createElement("a");
-    link.className = "account-link";
-    link.href = "/signup";
-    link.textContent = "Sign in";
-    nav.appendChild(link);
+    nav.append(link("/docs", "Docs"), link("/signup", "Sign in"));
   }
 
   function renderSignedIn(user) {
@@ -42,7 +46,7 @@
       renderSignedOut();
     });
 
-    nav.append(who, out);
+    nav.append(link("/docs", "Docs"), link("/account", "Account"), who, out);
   }
 
   if (!client) {

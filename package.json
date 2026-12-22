@@ -2,7 +2,7 @@
   "name": "phonon-voice-auth",
   "version": "1.0.0",
   "private": true,
-  "description": "Signup and login service for the Phonon voice site. Better Auth + SQLite + Cloudflare Turnstile.",
+  "description": "Signup, login, API keys and OpenAI-compatible text-to-speech API for the Phonon voice site.",
   "type": "module",
   "engines": {
     "node": ">=20"
@@ -16,6 +16,7 @@
     "test": "node --test tests/*.test.js"
   },
   "dependencies": {
+    "@breezystack/lamejs": "^1.2.7",
     "@hono/node-server": "^2.1.13",
     "better-auth": "^1.7.31",
     "better-sqlite3": "^13.2.0",
