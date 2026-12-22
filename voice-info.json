@@ -1,0 +1,514 @@
+[
+  {
+    "name": "Zoey",
+    "gender": "female",
+    "locale": "en-us",
+    "age": "Middle-age",
+    "description": "Playful, upbeat and Gen Z energy voice with a standard American accent. Perfect for engaging conversations!",
+    "traits": [
+      "playful",
+      "joyful"
+    ],
+    "useCases": [
+      "Conversational"
+    ]
+  },
+  {
+    "name": "Juniper",
+    "gender": "female",
+    "locale": "en-us",
+    "age": "Young Adult",
+    "description": "Cheerful presence with real resonance under it, personable when the copy turns intimate and decisive on the final line.",
+    "traits": [
+      "friendly",
+      "confident",
+      "resonant",
+      "kind"
+    ],
+    "useCases": [
+      "Ads & Social Media"
+    ]
+  },
+  {
+    "name": "Everly",
+    "gender": "female",
+    "locale": "en-us",
+    "age": "Middle-age",
+    "description": "Rounded, soft-edged tone with gentle lift at the end of phrases and an easy, relaxed delivery.",
+    "traits": [
+      "friendly",
+      "kind",
+      "joyful"
+    ],
+    "useCases": [
+      "Customer Service"
+    ]
+  },
+  {
+    "name": "Harper",
+    "gender": "female",
+    "locale": "en-us",
+    "age": "Middle-age",
+    "description": "Modern, confident and friendly voice with a standard American accent.",
+    "traits": [
+      "friendly",
+      "confident"
+    ],
+    "useCases": [
+      "Conversational"
+    ]
+  },
+  {
+    "name": "Hadley",
+    "gender": "female",
+    "locale": "en-us",
+    "age": "Middle-age",
+    "description": "Settled, even-toned and genuinely kind, with crisp consonants that hold up over a handset.",
+    "traits": [
+      "friendly",
+      "reassuring",
+      "kind"
+    ],
+    "useCases": [
+      "Customer Service"
+    ]
+  },
+  {
+    "name": "Delia",
+    "gender": "female",
+    "locale": "en-us",
+    "age": "Middle-age",
+    "description": "Low, grounded and quick to the point, with a sincerity that keeps an apology honest.",
+    "traits": [
+      "friendly",
+      "confident",
+      "resonant",
+      "kind"
+    ],
+    "useCases": [
+      "Customer Service"
+    ]
+  },
+  {
+    "name": "Easton",
+    "gender": "male",
+    "locale": "en-us",
+    "age": "Young Adult",
+    "description": "Punchy and close in, with crisp consonant attack that cuts through a music bed and pitch that lifts across each line.",
+    "traits": [
+      "confident",
+      "enthusiastic",
+      "kind"
+    ],
+    "useCases": [
+      "Ads & Social Media"
+    ]
+  },
+  {
+    "name": "Micah",
+    "gender": "male",
+    "locale": "en-us",
+    "age": "Young Adult",
+    "description": "Buoyant and high in energy, with a playful lift at the ends of phrases and clean attack that survives a loud mix.",
+    "traits": [
+      "playful",
+      "joyful",
+      "enthusiastic"
+    ],
+    "useCases": [
+      "Ads & Social Media"
+    ]
+  },
+  {
+    "name": "Trevor",
+    "gender": "male",
+    "locale": "en-us",
+    "age": "Middle-age",
+    "description": "Buoyant energy over a resonant mid-low core, phrases landing softly and consonants cutting through a handset.",
+    "traits": [
+      "playful",
+      "reassuring",
+      "resonant",
+      "joyful"
+    ],
+    "useCases": [
+      "Customer Service"
+    ]
+  },
+  {
+    "name": "Russell",
+    "gender": "male",
+    "locale": "en-us",
+    "age": "Middle-age",
+    "description": "A high-energy American adult voice that pushes and encourages with the intensity of someone who genuinely believes in you.",
+    "traits": [
+      "reassuring",
+      "friendly",
+      "enthusiastic"
+    ],
+    "useCases": [
+      "Conversational"
+    ]
+  },
+  {
+    "name": "Preston",
+    "gender": "male",
+    "locale": "en-us",
+    "age": "Middle-age",
+    "description": "Trim, focused delivery with clean edges on every consonant and a steady, low-set core that carries through phone bandwidth.",
+    "traits": [
+      "confident",
+      "friendly",
+      "deep",
+      "kind"
+    ],
+    "useCases": [
+      "Customer Service"
+    ]
+  },
+  {
+    "name": "Miles",
+    "gender": "male",
+    "locale": "en-us",
+    "age": "Young Adult",
+    "description": "Resonant and decisive, with genuine dynamic range, dropping right down for one clause then driving back up.",
+    "traits": [
+      "confident",
+      "resonant",
+      "enthusiastic"
+    ],
+    "useCases": [
+      "Ads & Social Media"
+    ]
+  },
+  {
+    "name": "Maeve",
+    "gender": "female",
+    "locale": "en-gb",
+    "age": "Middle-age",
+    "description": "A sparky, attentive British English adult voice that gets to the point with a smile. Ideal for fast, efficient customer support and helpful voice assistants.",
+    "traits": [
+      "friendly",
+      "kind"
+    ],
+    "useCases": [
+      "Conversational"
+    ]
+  },
+  {
+    "name": "Freya",
+    "gender": "female",
+    "locale": "en-gb",
+    "age": "Young Adult",
+    "description": "A young British voice, glossy and confident with fast, girly chatter and bubbly sparkle, perfect for a friendly receptionist or assistant.",
+    "traits": [
+      "friendly",
+      "confident",
+      "bright",
+      "joyful",
+      "cheerful"
+    ],
+    "useCases": [
+      "Personal Assistant",
+      "Customer Service"
+    ]
+  },
+  {
+    "name": "Pippa",
+    "gender": "female",
+    "locale": "en-gb",
+    "age": "Middle-age",
+    "description": "A confident, upbeat British English adult voice with infectious energy. Perfect for proactive assistants and motivating customer success calls.",
+    "traits": [
+      "enthusiastic",
+      "joyful"
+    ],
+    "useCases": [
+      "Conversational"
+    ]
+  },
+  {
+    "name": "Elodie-Rose",
+    "gender": "female",
+    "locale": "en-gb",
+    "age": "Young Adult",
+    "description": "A young British voice with sharp, enthusiastic energy and crisp articulation, sparky and to the point for customer support and care.",
+    "traits": [
+      "bright",
+      "enthusiastic",
+      "joyful",
+      "kind"
+    ],
+    "useCases": [
+      "Customer Service"
+    ]
+  },
+  {
+    "name": "Imogen",
+    "gender": "female",
+    "locale": "en-gb",
+    "age": "Middle-age",
+    "description": "A bubbly, friendly British English adult voice that puts callers instantly at ease. Great for onboarding assistants and warm concierge interactions.",
+    "traits": [
+      "friendly",
+      "playful"
+    ],
+    "useCases": [
+      "Conversational"
+    ]
+  },
+  {
+    "name": "Lottie",
+    "gender": "female",
+    "locale": "en-gb",
+    "age": "Young Adult",
+    "description": "Sparky and to the point, high forward energy with clean edges on the consonants and the range to drop low for one line then climb back.",
+    "traits": [
+      "confident",
+      "kind",
+      "enthusiastic"
+    ],
+    "useCases": [
+      "Ads & Social Media"
+    ]
+  },
+  {
+    "name": "Alfie",
+    "gender": "male",
+    "locale": "en-gb",
+    "age": "Young Adult",
+    "description": "Punchy and forward, with crisp consonant attack and a pitch that lifts across a line, sitting high over a music bed.",
+    "traits": [
+      "playful",
+      "joyful",
+      "enthusiastic"
+    ],
+    "useCases": [
+      "Ads & Social Media"
+    ]
+  },
+  {
+    "name": "Hugh",
+    "gender": "male",
+    "locale": "en-gb",
+    "age": "Middle-age",
+    "description": "Soft and close, airy in texture, with lively pitch movement and an attentive, sincere delivery.",
+    "traits": [
+      "friendly",
+      "playful",
+      "kind"
+    ],
+    "useCases": [
+      "Customer Service"
+    ]
+  },
+  {
+    "name": "Edwin",
+    "gender": "male",
+    "locale": "en-gb",
+    "age": "Middle-age",
+    "description": "Efficient and firm, sincere in attention, with tidy articulation that holds up at phone bandwidth.",
+    "traits": [
+      "confident",
+      "reassuring",
+      "kind"
+    ],
+    "useCases": [
+      "Customer Service"
+    ]
+  },
+  {
+    "name": "Spencer",
+    "gender": "male",
+    "locale": "en-gb",
+    "age": "Middle-age",
+    "description": "Light and airy, sitting a touch higher, with crisp consonants and a slow, patient delivery.",
+    "traits": [
+      "kind",
+      "calm"
+    ],
+    "useCases": [
+      "Customer Service"
+    ]
+  },
+  {
+    "name": "Toby",
+    "gender": "male",
+    "locale": "en-gb",
+    "age": "Middle-age",
+    "description": "A sparky, attentive British English adult voice that gets to the point with a smile. Ideal for fast, efficient customer support and helpful voice assistants.",
+    "traits": [
+      "friendly",
+      "kind"
+    ],
+    "useCases": [
+      "Conversational"
+    ]
+  },
+  {
+    "name": "Teddy",
+    "gender": "male",
+    "locale": "en-gb",
+    "age": "Young Adult",
+    "description": "Sparky and close in, quick off the mark, with firm consonants and the range to drop right down for a clause then come back up.",
+    "traits": [
+      "confident",
+      "resonant",
+      "enthusiastic",
+      "kind"
+    ],
+    "useCases": [
+      "Ads & Social Media"
+    ]
+  },
+  {
+    "name": "Bryony",
+    "gender": "female",
+    "locale": "en-gb",
+    "age": "Middle-age",
+    "description": "Full, rich mid-range tones, softly relaxed and spoken close to the mic, moving briskly with light pitch play.",
+    "traits": [
+      "playful",
+      "friendly",
+      "reassuring",
+      "resonant",
+      "velvety",
+      "engaging"
+    ],
+    "useCases": [
+      "Customer Service"
+    ]
+  },
+  {
+    "name": "Captain Silas Blackwater",
+    "gender": null,
+    "locale": "characters",
+    "age": null,
+    "description": "An old British pirate captain from the West Country, around sixty. Deep, gravelly and booming, rolling his Rs, salt-cracked from decades of shouting over gales. Roguish and hearty, with a wicked chuckle under every boast.",
+    "traits": [],
+    "useCases": [
+      "Characters"
+    ]
+  },
+  {
+    "name": "Morwenna of the Deep",
+    "gender": null,
+    "locale": "characters",
+    "age": null,
+    "description": "A sultry, seductive woman in her thirties. Low, husky alto, close to the microphone and almost whispered, slow and languid, purring, with a warm knowing smile in every word. Intimate, flirtatious and teasing, like a late-night torch singer luring someone closer, with a hint of danger underneath.",
+    "traits": [],
+    "useCases": [
+      "Characters"
+    ]
+  },
+  {
+    "name": "Old Mortlake",
+    "gender": null,
+    "locale": "characters",
+    "age": null,
+    "description": "An elderly gravedigger in a Victorian churchyard. Low, raspy and half whispered, melancholic, with heavy pauses that let every word settle like dirt on a coffin lid.",
+    "traits": [],
+    "useCases": [
+      "Characters"
+    ]
+  },
+  {
+    "name": "Azgorath",
+    "gender": null,
+    "locale": "characters",
+    "age": null,
+    "description": "An enormous ancient demon. A cavernous, impossibly deep bass voice that rumbles like stone grinding in a crypt, with a dry rasping edge and a faint hiss on every s. Calm, slow and amused, never shouting, every syllable set down deliberately, menace held under perfect control.",
+    "traits": [],
+    "useCases": [
+      "Characters"
+    ]
+  },
+  {
+    "name": "Fennick the Young Elf",
+    "gender": null,
+    "locale": "characters",
+    "age": null,
+    "description": "A curious, kind-hearted elf boy of about ten. A natural child's voice in a warm, soft middle range, never squeaky or shrill, earnest and wide-eyed, a little breathless with excitement, speaking quickly when amazed. Clean, close studio recording with no background noise or hiss.",
+    "traits": [],
+    "useCases": [
+      "Characters"
+    ]
+  },
+  {
+    "name": "The Thing Under the Stairs",
+    "gender": null,
+    "locale": "characters",
+    "age": null,
+    "description": "A monstrous creature lurking in the dark. Gravelly, breathy and pitched near the floor, a threatening growl that stays quiet to stay frightening, with a slow mocking sneer.",
+    "traits": [],
+    "useCases": [
+      "Characters"
+    ]
+  },
+  {
+    "name": "Vyrmathrax the Ancient",
+    "gender": null,
+    "locale": "characters",
+    "age": null,
+    "description": "An ancient dragon, thousands of years old. Very low and resonant, deep chest weight with gravel at the bottom of the register, slow and controlled with long pauses, dry and offhand, with the flat calm of something far too old to be impressed.",
+    "traits": [],
+    "useCases": [
+      "Characters"
+    ]
+  },
+  {
+    "name": "Grub the Ogre",
+    "gender": null,
+    "locale": "characters",
+    "age": null,
+    "description": "A big, good-natured ogre who lives under a bridge. Gruff and grainy, rumbling low end, heavy chest resonance, slow lumbering rhythm with loose rounded words, and warm humour sitting just under the grumble.",
+    "traits": [],
+    "useCases": [
+      "Characters"
+    ]
+  },
+  {
+    "name": "Master Aldric",
+    "gender": null,
+    "locale": "characters",
+    "age": null,
+    "description": "A wise old British wizard, around eighty. Rich and resonant with an aged grain, warm and kindly, deliberate pace with weighted pauses before the words that matter, able to rise into a ringing incantation.",
+    "traits": [],
+    "useCases": [
+      "Characters"
+    ]
+  },
+  {
+    "name": "The Snow Queen",
+    "gender": null,
+    "locale": "characters",
+    "age": null,
+    "description": "A regal, cold-hearted queen of ice. A cool, crystalline mezzo voice, poised and elegant, precise articulation, unhurried and quietly commanding, with an enigmatic chill and a faint smile that never warms.",
+    "traits": [],
+    "useCases": [
+      "Characters"
+    ]
+  },
+  {
+    "name": "Sir Bramwell",
+    "gender": null,
+    "locale": "characters",
+    "age": null,
+    "description": "A brave but pompous English knight, middle-aged. Booming, plummy and theatrical, full of puffed-up self-importance, rolling grand phrases, with a comic wobble of nerves showing through the bravado.",
+    "traits": [],
+    "useCases": [
+      "Characters"
+    ]
+  },
+  {
+    "name": "Fairy Godmother",
+    "gender": null,
+    "locale": "characters",
+    "age": null,
+    "description": "A kind fairy godmother, an older woman in her sixties. A low, warm, velvety alto voice, cosy and grandmotherly, unhurried and soothing, with a soft rich chuckle and a twinkle in every word. Gentle and reassuring, never high, never thin.",
+    "traits": [],
+    "useCases": [
+      "Characters"
+    ]
+  }
+]
