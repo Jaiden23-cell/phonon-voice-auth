@@ -1,3 +1,9 @@
 {
-  "rewrites": [{ "source": "/signup", "destination": "/signup.html" }]
+  "rewrites": [
+    { "source": "/signup", "destination": "/signup.html" },
+    { "source": "/account", "destination": "/account.html" },
+    { "source": "/docs", "destination": "/docs.html" },
+    { "source": "/v1/:path*", "destination": "/api/v1/[...all]" },
+    { "source": "/v1", "destination": "/api/v1/[...all]" }
+  ]
 }
