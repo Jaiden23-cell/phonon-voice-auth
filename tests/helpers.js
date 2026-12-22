@@ -92,7 +92,14 @@ export async function createTestContext(options = {}) {
   });
   await migrateDatabase(authOptions);
   const auth = betterAuth(authOptions);
-  const app = createApp({ auth, db, env });
+  const app = createApp({
+    auth,
+    db,
+    env,
+    ffmpegAvailable: options.ffmpegAvailable ?? false,
+    now: options.now,
+    fetchImpl: options.voiceFetchImpl,
+  });
   return {
     env,
     db,
@@ -138,4 +145,87 @@ export function cookieFrom(response) {
 
 export function countUsers(db, email) {
   return db.prepare("SELECT COUNT(*) AS n FROM user WHERE email = ?").get(email).n;
+}
+
+// Sign up a user with email/password and return {user, cookie, response}.
+export async function signupUser(app, { email, password = "password1234", name = "Test User" }) {
+  const response = await postJson(app, "/api/auth/sign-up/email", { name, email, password });
+  assertStatus(response, 200, `signup ${email}`);
+  const body = await response.json();
+  return { user: body.user, cookie: cookieFrom(response), response };
+}
+
+function assertStatus(response, expected, label) {
+  if (response.status !== expected) {
+    throw new Error(`${label || "request"} returned ${response.status}, expected ${expected}`);
+  }
+}
+
+// Creates an API key through the session-protected account API.
+export async function createApiKeyViaApi(app, cookie, name = "Test key") {
+  const response = await app.request("/api/keys", {
+    method: "POST",
+    headers: {
+      "content-type": "application/json",
+      origin: "http://localhost:8091",
+      cookie,
+    },
+    body: JSON.stringify({ name }),
+  });
+  assertStatus(response, 201, "create api key");
+  return response.json();
+}
+
+// Float32 little-endian samples used by the mock voice backend.
+export const TEST_PCM_FLOATS = [0, 0.5, -0.5, 1, -1, 0.25, -0.25, 0];
+
+export function pcmBase64FromFloats(floats) {
+  const buffer = Buffer.alloc(floats.length * 4);
+  for (let i = 0; i < floats.length; i++) buffer.writeFloatLE(floats[i], i * 4);
+  return buffer.toString("base64");
+}
+
+// Local stand-in for the Rust voice server: POST /api/speak.
+export async function startMockVoiceBackend(options = {}) {
+  const requests = [];
+  const pcm = pcmBase64FromFloats(options.floats || TEST_PCM_FLOATS);
+  const server = http.createServer((req, res) => {
+    let raw = "";
+    req.on("data", (chunk) => {
+      raw += chunk;
+    });
+    req.on("end", () => {
+      let body = {};
+      try {
+        body = JSON.parse(raw || "{}");
+      } catch {}
+      requests.push({ method: req.method, url: req.url, body });
+      if (options.failStatus) {
+        res.writeHead(options.failStatus, { "content-type": "application/json" });
+        res.end(JSON.stringify({ ok: false, error: "boom" }));
+        return;
+      }
+      res.writeHead(200, { "content-type": "application/json" });
+      res.end(
+        JSON.stringify({
+          ok: true,
+          voice: body.voice,
+          speed: body.speed,
+          text: body.text,
+          firstAudioMs: 1,
+          totalMs: 2,
+          audioSec: 0.01,
+          words: [],
+          pcm,
+        }),
+      );
+    });
+  });
+  await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
+  const { port } = server.address();
+  return {
+    url: `http://127.0.0.1:${port}`,
+    requests,
+    close: () => new Promise((resolve) => server.close(resolve)),
+  };
 }

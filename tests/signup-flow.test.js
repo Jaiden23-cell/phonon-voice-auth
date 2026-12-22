@@ -4,6 +4,7 @@ import { openDatabase } from "../server/db.js";
 import { migrateDatabase } from "../server/migrate.js";
 import { createAuthOptions } from "../server/auth-config.js";
 import {
+  GOOD_TURNSTILE_TOKEN,
   authHeaders,
   cookieFrom,
   countUsers,
@@ -176,6 +177,24 @@ test("signup page, auth runtime config and account header are served", async () 
     const clientBundle = await ctx.app.request("/vendor/better-auth-client.js");
     assert.equal(clientBundle.status, 200);
     assert.match(await clientBundle.text(), /BetterAuthClient/);
+
+    // Account and docs pages are served, with their assets.
+    const account = await ctx.app.request("/account");
+    assert.equal(account.status, 200);
+    const accountHtml = await account.text();
+    assert.match(accountHtml, /id="createKeyForm"/);
+    assert.match(accountHtml, /https:\/\/phonon-voice\.vercel\.app\/v1/);
+    assert.match(accountHtml, /\/account\.js/);
+    for (const asset of ["/account.css", "/account.js", "/docs", "/docs.css", "/docs.js"]) {
+      const res = await ctx.app.request(asset);
+      assert.equal(res.status, 200, `${asset} must be served`);
+    }
+    const docs = await ctx.app.request("/docs");
+    const docsHtml = await docs.text();
+    assert.match(docsHtml, /base_url="https:\/\/phonon-voice\.vercel\.app\/v1"/);
+    assert.match(docsHtml, /model="phonon-31m"/);
+    assert.match(docsHtml, /audio\.speech/);
+    assert.match(await (await ctx.app.request("/")).text(), /href="\/docs"/);
 
     // Private files are never served by the Node service.
     for (const privatePath of ["/server/auth.js", "/.env", "/package.json", "/data/auth.db", "/tests/helpers.js"]) {
