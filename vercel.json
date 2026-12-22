@@ -3,6 +3,8 @@
     { "source": "/signup", "destination": "/signup.html" },
     { "source": "/account", "destination": "/account.html" },
     { "source": "/docs", "destination": "/docs.html" },
+    { "source": "/api/auth/:path*", "destination": "/api/auth/[...all]" },
+    { "source": "/api/auth", "destination": "/api/auth/[...all]" },
     { "source": "/v1/:path*", "destination": "/api/v1/[...all]" },
     { "source": "/v1", "destination": "/api/v1/[...all]" },
     { "source": "/api/media/:path*", "destination": "/api/media/[...all]" },

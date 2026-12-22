@@ -59,7 +59,15 @@ function sendJson(res, status, data) {
 }
 
 export default async function handler(req, res) {
-  const url = req.url || "/api/auth";
+  let url = req.url || "/api/auth";
+  // Vercel rewrites add a "path" query param for the splat route; remove it.
+  if (url.includes("path=")) {
+    const [p, q = ""] = url.split("?");
+    const params = new URLSearchParams(q);
+    params.delete("path");
+    const rest = params.toString();
+    url = rest ? `${p}?${rest}` : p;
+  }
   const target = `${BACKEND}${url.startsWith("/") ? url : `/${url}`}`;
 
   const headers = {};
@@ -79,6 +87,8 @@ export default async function handler(req, res) {
   headers["x-forwarded-proto"] = headers["x-forwarded-proto"] || "https";
   headers["x-forwarded-host"] = headers["x-forwarded-host"] || headers.host || "";
   headers["accept-encoding"] = "identity";
+  // zrok shows an interstitial page to browsers; this header skips it for server calls.
+  headers["skip_zrok_interstitial"] = "1";
 
   let body;
   try {
