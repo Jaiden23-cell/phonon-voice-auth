@@ -57,5 +57,21 @@ export function ensureAuthTables(db) {
     );
     CREATE INDEX IF NOT EXISTS idx_api_keys_user ON api_keys (user_id);
     CREATE INDEX IF NOT EXISTS idx_api_keys_hash ON api_keys (key_hash);
+
+    CREATE TABLE IF NOT EXISTS media (
+      id TEXT PRIMARY KEY,
+      user_id TEXT NOT NULL REFERENCES "user"("id") ON DELETE CASCADE,
+      object_key TEXT NOT NULL UNIQUE,
+      format TEXT NOT NULL,
+      bytes INTEGER NOT NULL CHECK (bytes >= 0),
+      duration_sec REAL,
+      voice TEXT,
+      text TEXT,
+      speed REAL,
+      source TEXT NOT NULL DEFAULT 'web',
+      created_at INTEGER NOT NULL
+    );
+    CREATE INDEX IF NOT EXISTS idx_media_user_created ON media (user_id, created_at DESC);
+    CREATE INDEX IF NOT EXISTS idx_media_created ON media (created_at);
   `);
 }

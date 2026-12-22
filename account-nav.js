@@ -46,7 +46,7 @@
       renderSignedOut();
     });
 
-    nav.append(link("/docs", "Docs"), link("/account", "Account"), who, out);
+    nav.append(link("/docs", "Docs"), link("/#history", "History"), link("/account", "Account"), who, out);
   }
 
   if (!client) {

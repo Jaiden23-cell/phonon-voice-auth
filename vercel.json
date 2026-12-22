@@ -4,6 +4,8 @@
     { "source": "/account", "destination": "/account.html" },
     { "source": "/docs", "destination": "/docs.html" },
     { "source": "/v1/:path*", "destination": "/api/v1/[...all]" },
-    { "source": "/v1", "destination": "/api/v1/[...all]" }
+    { "source": "/v1", "destination": "/api/v1/[...all]" },
+    { "source": "/api/media/:path*", "destination": "/api/media/[...all]" },
+    { "source": "/api/media", "destination": "/api/media/[...all]" }
   ]
 }

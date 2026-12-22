@@ -29,6 +29,23 @@ export function loadEnv(source = process.env) {
     API_KEY_RATE_LIMIT: positiveInt(source.API_KEY_RATE_LIMIT, 60),
     API_KEY_RATE_WINDOW_MS: positiveInt(source.API_KEY_RATE_WINDOW_MS, 60000),
     FFMPEG_PATH: source.FFMPEG_PATH || "ffmpeg",
+    // Permanent media storage (S3-compatible). Credentials stay on the server.
+    S3_ENDPOINT: source.S3_ENDPOINT || "",
+    S3_REGION: source.S3_REGION || "auto",
+    S3_BUCKET: source.S3_BUCKET || "",
+    S3_ACCESS_KEY_ID: source.S3_ACCESS_KEY_ID || "",
+    S3_SECRET_ACCESS_KEY: source.S3_SECRET_ACCESS_KEY || "",
+    S3_FORCE_PATH_STYLE: String(source.S3_FORCE_PATH_STYLE ?? "true").toLowerCase() !== "false",
+    USER_STORAGE_QUOTA_BYTES: positiveInt(source.USER_STORAGE_QUOTA_BYTES, 209715200),
+    ADMIN_STORAGE_QUOTA_BYTES: positiveInt(source.ADMIN_STORAGE_QUOTA_BYTES, 2147483648),
+    ADMIN_EMAILS: (source.ADMIN_EMAILS || "")
+      .split(",")
+      .map((s) => s.trim().toLowerCase())
+      .filter(Boolean),
+    ADMIN_GITHUB_USERS: (source.ADMIN_GITHUB_USERS || "")
+      .split(",")
+      .map((s) => s.trim().toLowerCase())
+      .filter(Boolean),
   };
   return env;
 }

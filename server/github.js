@@ -41,6 +41,9 @@ export function buildGitHubUserInfo(profile, emails) {
     image: profile?.avatar_url || undefined,
     emailVerified: Boolean(email),
   };
+  if (typeof profile?.login === "string" && profile.login.trim()) {
+    user.githubLogin = profile.login.trim();
+  }
   if (email) user.email = email;
   return { user, data: profile || {} };
 }
