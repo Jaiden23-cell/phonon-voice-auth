@@ -6,6 +6,9 @@ import { createSignupRateLimiter, getClientIp } from "./rate-limit.js";
 import { createApiKeyStore } from "./api-keys.js";
 import { createV1App } from "./v1.js";
 import { createKeysApp } from "./keys-api.js";
+import { createMediaService } from "./media.js";
+import { createMediaApp } from "./media-api.js";
+import { createSpeakHandler } from "./speak.js";
 
 const DEFAULT_STATIC_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 
@@ -51,10 +54,19 @@ export function createApp({
   now,
   ffmpegAvailable,
   ffmpegPath,
+  s3Client,
+  s3Bucket,
 }) {
   const app = new Hono();
   const limiter = rateLimiter ?? createSignupRateLimiter(db);
   const keys = keyStore ?? createApiKeyStore(db, now ? { now } : {});
+  const media = createMediaService({
+    db,
+    env,
+    s3Client,
+    s3Bucket,
+    now,
+  });
 
   app.get("/health", (c) =>
     c.json({
@@ -121,11 +133,21 @@ export function createApp({
   // /v1/audio/speech (Bearer sk-phonon-... key).
   app.route(
     "/v1",
-    createV1App({ env, keyStore: keys, fetchImpl, now, ffmpegAvailable, ffmpegPath }),
+    createV1App({ env, keyStore: keys, fetchImpl, now, ffmpegAvailable, ffmpegPath, media }),
   );
 
   // Account API key management: /api/keys (Better Auth session, same-origin).
   app.route("/api/keys", createKeysApp({ auth, env, keyStore: keys }));
+
+  // Account media history: /api/media (Better Auth session, owner only).
+  app.route("/api/media", createMediaApp({ auth, media, env }));
+
+  // Voice page speech proxy: /api/speak. Signed-in clips are saved to S3
+  // before the audio is returned; signed-out visitors get the public demo.
+  app.post(
+    "/api/speak",
+    createSpeakHandler({ auth, media, env, fetchImpl, ffmpegAvailable, ffmpegPath }),
+  );
 
   // Public static frontend for local development and self-hosted previews. On
   // Vercel the static files are served by the platform and only /api/auth/*

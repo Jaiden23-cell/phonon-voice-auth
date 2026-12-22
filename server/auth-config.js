@@ -8,7 +8,9 @@ import { fetchGitHubUserInfo } from "./github.js";
 //   /sign-in/social  GitHub sign-in start (all social providers)
 export const CAPTCHA_ENDPOINTS = ["/sign-up/email", "/sign-in/email", "/sign-in/social"];
 
-// Browser origins allowed to make session-authenticated requests.
+// Builds the Better Auth options object. Exported so the browser client and
+// tests can rely on the same configuration shape. The server passes the
+// opened SQLite handle.
 export function buildTrustedOrigins(env) {
   const trustedOrigins = new Set([env.BETTER_AUTH_URL, ...(env.TRUSTED_ORIGINS || [])]);
   if (env.NODE_ENV !== "production") {
@@ -18,9 +20,6 @@ export function buildTrustedOrigins(env) {
   return [...trustedOrigins];
 }
 
-// Builds the Better Auth options object. Exported so the browser client and
-// tests can rely on the same configuration shape. The server passes the
-// opened SQLite handle.
 export function createAuthOptions(env, db, overrides = {}) {
   const trustedOrigins = buildTrustedOrigins(env);
 
@@ -33,8 +32,12 @@ export function createAuthOptions(env, db, overrides = {}) {
       scope: ["user:email"],
       // Defense in depth: never create a session for an unverified GitHub email.
       requireEmailVerification: true,
-      // Custom lookup: only a verified primary email is accepted.
+      // Custom lookup: only a verified primary email is accepted. The profile
+      // also carries the GitHub login for the user's media folder.
       getUserInfo: (token) => fetchGitHubUserInfo(token, overrides.fetchImpl ?? fetch),
+      // Keep the GitHub login on the user record when an existing GitHub user
+      // signs in again.
+      overrideUserInfoOnSignIn: true,
     };
   }
 
@@ -49,6 +52,12 @@ export function createAuthOptions(env, db, overrides = {}) {
       autoSignIn: true,
       minPasswordLength: 8,
       maxPasswordLength: 128,
+    },
+    user: {
+      additionalFields: {
+        // GitHub login from the OAuth profile. Never accepted from a browser.
+        githubLogin: { type: "string", required: false, input: false },
+      },
     },
     socialProviders,
     advanced: {

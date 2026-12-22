@@ -48,6 +48,7 @@ export function createV1App({
   now = () => Date.now(),
   ffmpegAvailable,
   ffmpegPath,
+  media,
 }) {
   const app = new Hono();
   const backendUrl = String(env.VOICE_BACKEND_URL || "http://127.0.0.1:8082").replace(/\/+$/, "");
@@ -278,6 +279,40 @@ export function createV1App({
 
     // instructions (optional) is accepted and ignored.
 
+    // Pre-generation storage check: fail before calling the voice server when
+    // storage is unavailable or the owner is already at the quota. The exact
+    // encoded size is checked again before saving.
+    if (!media || !media.saveGenerated || !media.precheck) {
+      return errorResponse(c, "Media storage is not available right now.", {
+        status: 503,
+        type: "server_error",
+        code: "storage_unavailable",
+      });
+    }
+    try {
+      media.precheck(key.user_id);
+    } catch (error) {
+      if (error && error.code === "STORAGE_LIMIT_REACHED") {
+        return errorResponse(
+          c,
+          "Storage limit reached. Delete some media in your account at https://phonon-voice.vercel.app/account (or in History on the voice page) to free space.",
+          { status: 413, type: "invalid_request_error", code: "storage_limit_reached" },
+        );
+      }
+      if (error && error.code === "STORAGE_NOT_CONFIGURED") {
+        return errorResponse(c, "Media storage is not available right now. Try again later.", {
+          status: 503,
+          type: "server_error",
+          code: "storage_unavailable",
+        });
+      }
+      return errorResponse(c, "Media storage is not available right now.", {
+        status: 503,
+        type: "server_error",
+        code: "storage_unavailable",
+      });
+    }
+
     let upstream;
     try {
       upstream = await fetchImpl(`${backendUrl}/api/speak`, {
@@ -341,7 +376,51 @@ export function createV1App({
       });
     }
 
-    // Usage counters update only after audio was produced.
+    // Every successful API generation is saved to the key owner's folder
+    // before the audio is returned. If the save fails, no audio is sent.
+    if (!media || !media.saveGenerated) {
+      return errorResponse(c, "Media storage is not available right now.", {
+        status: 503,
+        type: "server_error",
+        code: "storage_unavailable",
+      });
+    }
+    try {
+      const pcmBytes = Buffer.from(String(payload.pcm || ""), "base64");
+      const durationSec = pcmBytes.length / 4 / 24000;
+      await media.saveGenerated({
+        userId: key.user_id,
+        buffer: audio.buffer,
+        format,
+        durationSec,
+        voice,
+        text: body.input,
+        speed,
+        source: "api",
+      });
+    } catch (error) {
+      if (error && error.code === "STORAGE_LIMIT_REACHED") {
+        return errorResponse(
+          c,
+          "Storage limit reached. Delete some media in your account at https://phonon-voice.vercel.app/account (or in History on the voice page) to free space.",
+          { status: 413, type: "invalid_request_error", code: "storage_limit_reached" },
+        );
+      }
+      if (error && error.code === "STORAGE_NOT_CONFIGURED") {
+        return errorResponse(c, "Media storage is not available right now. Try again later.", {
+          status: 503,
+          type: "server_error",
+          code: "storage_unavailable",
+        });
+      }
+      return errorResponse(c, "Could not save the audio to permanent storage. Try again in a moment.", {
+        status: 502,
+        type: "server_error",
+        code: "storage_error",
+      });
+    }
+
+    // Usage counters update only after audio was produced and saved.
     try {
       keyStore.recordUsage(key.id, body.input.length, now());
     } catch {
