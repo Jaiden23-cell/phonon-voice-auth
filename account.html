@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Account · Phonon 31M</title>
+<meta name="description" content="Create and manage Phonon Voice API keys.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232238D8'/%3E%3Cg stroke='%23E9EDE6' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M8 13v6M13 9v14M18 6v20M23 11v10M28 14v4'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preload" href="/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/signup.css">
+<link rel="stylesheet" href="/account.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="/">Phonon 31M</a>
+  <nav class="page-nav" aria-label="Site">
+    <a href="/">Voice</a>
+    <a href="/docs">Docs</a>
+    <a href="/account" class="on" aria-current="page">Account</a>
+  </nav>
+</header>
+
+<main class="account-main">
+  <!-- Shown when signed out -->
+  <section id="signedOutPanel" class="panel signed-out-panel" hidden>
+    <p class="eyebrow">Account</p>
+    <h1 class="page-title">Sign in to manage <em>API keys.</em></h1>
+    <p class="page-lede">API keys are tied to your Phonon account. Sign in to create a key, check usage, or revoke a key.</p>
+    <div class="signed-out-actions">
+      <a class="btn btn-primary" href="/signup">Sign in or create an account</a>
+      <a class="btn btn-ghost" href="/docs">Read the API docs</a>
+    </div>
+  </section>
+
+  <!-- Shown when signed in -->
+  <div id="accountPanel" hidden>
+    <section class="account-head">
+      <div>
+        <p class="eyebrow">Account</p>
+        <h1 class="account-name" id="accountName"></h1>
+        <p class="account-email" id="accountEmail"></p>
+      </div>
+      <button type="button" class="btn btn-ghost btn-small" id="signOutBtn">Sign out</button>
+    </section>
+
+    <!-- New key reveal: shown once -->
+    <section class="panel new-key-panel" id="newKeyPanel" hidden aria-live="polite">
+      <p class="eyebrow">New API key</p>
+      <h2 class="panel-title">Copy this key now. <em>It is shown only once.</em></h2>
+      <p class="panel-sub" id="newKeyName"></p>
+      <div class="key-reveal">
+        <code class="new-key" id="newKeyValue"></code>
+        <button type="button" class="btn btn-primary btn-copy" id="copyNewKey">Copy key</button>
+      </div>
+      <p class="hint">Phonon stores only a hash of this key. If you lose it, revoke it and create a new one.</p>
+    </section>
+
+    <!-- Create key -->
+    <section class="panel create-panel" aria-labelledby="createTitle">
+      <div class="panel-head">
+        <div>
+          <h2 class="panel-title" id="createTitle">Create an API key</h2>
+          <p class="panel-sub">Give the key a name so you know where it is used.</p>
+        </div>
+      </div>
+      <form id="createKeyForm" class="create-form" novalidate>
+        <div class="field key-name-field">
+          <label for="keyName">Key name</label>
+          <input id="keyName" name="keyName" type="text" maxlength="80" autocomplete="off" placeholder="My app or script" required>
+        </div>
+        <button type="submit" class="btn btn-primary" id="createKeyBtn">
+          <span class="spinner" aria-hidden="true" hidden></span>
+          <span id="createKeyLabel">Create key</span>
+        </button>
+      </form>
+      <p class="form-error" id="keyError" role="alert" hidden></p>
+    </section>
+
+    <!-- Use it with OpenAI -->
+    <section class="panel snippet-panel" aria-labelledby="snippetTitle">
+      <div class="panel-head">
+        <div>
+          <h2 class="panel-title" id="snippetTitle">Use it with OpenAI</h2>
+          <p class="panel-sub">Point any OpenAI client at Phonon. Use model <code class="inline-code">phonon-31m</code>.</p>
+        </div>
+        <a class="doc-link" href="/docs">Full API docs →</a>
+      </div>
+      <dl class="mini-facts">
+        <div><dt>Base URL</dt><dd><code id="baseUrlText">https://phonon-voice.vercel.app/v1</code></dd></div>
+        <div><dt>Model</dt><dd><code>phonon-31m</code></dd></div>
+        <div><dt>Endpoint</dt><dd><code>POST /audio/speech</code></dd></div>
+      </dl>
+      <div class="code-block">
+        <div class="code-head">
+          <span>Python</span>
+          <button type="button" class="copy-chip" data-copy-target="snippetCode">Copy</button>
+        </div>
+<pre><code id="snippetCode">from openai import OpenAI
+
+client = OpenAI(
+    base_url="https://phonon-voice.vercel.app/v1",
+    api_key="sk-phonon-...",
+)
+
+with client.audio.speech.with_streaming_response.create(
+    model="phonon-31m",
+    voice="nova",
+    input="Hello from Phonon!",
+) as response:
+    response.stream_to_file("speech.mp3")</code></pre>
+      </div>
+    </section>
+
+    <!-- Keys list -->
+    <section class="keys-section" aria-labelledby="keysTitle">
+      <div class="keys-head">
+        <h2 class="panel-title" id="keysTitle">Your API keys</h2>
+        <p class="panel-sub">Usage updates after each successful speech request. Revoked keys stop working immediately.</p>
+      </div>
+      <p class="keys-empty" id="keysEmpty" hidden>No API keys yet. Create one above to start.</p>
+      <ul class="key-list" id="keyList" aria-label="API keys"></ul>
+    </section>
+  </div>
+</main>
+
+<footer class="page-foot">
+  <p>Phonon 31M · <a href="/docs">API docs</a> · <a href="/account">Account</a> · <a href="/">Voice</a></p>
+</footer>
+
+<script src="/vendor/better-auth-client.js"></script>
+<script src="/account.js"></script>
+</body>
+</html>
