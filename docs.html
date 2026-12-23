@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>API docs · Voxly</title>
-<meta name="description" content="OpenAI-compatible text-to-speech API for Voxly: curl, Python and Node examples.">
+<meta name="description" content="OpenAI-compatible text-to-speech API for Voxly: quickstart, parameters, voices and errors.">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-32x32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -26,7 +26,7 @@
   <section class="docs-intro">
     <p class="eyebrow">Text-to-speech API</p>
     <h1>One request. <em>Playable speech.</em></h1>
-    <p class="docs-lede">Voxly speaks through an OpenAI-compatible Speech API. Use your OpenAI Python or Node client, or plain HTTP from any language.</p>
+    <p class="docs-lede">Voxly speaks through an OpenAI-compatible Speech API. Use it from any language or from the OpenAI SDKs.</p>
     <div class="docs-cta">
       <a class="btn btn-primary" href="/account">Create an API key</a>
       <a class="btn btn-ghost" href="#quickstart">Jump to quickstart</a>
@@ -39,20 +39,40 @@
     </dl>
   </section>
 
+  <section class="agent-section" id="agent" aria-labelledby="agentTitle">
+    <div class="prompt-bar">
+      <div class="prompt-bar-head">
+        <div>
+          <p class="eyebrow">For your AI agent</p>
+          <h2 class="prompt-title" id="agentTitle">Copy this prompt</h2>
+        </div>
+        <button type="button" class="prompt-copy" data-copy-target="agentPrompt">Copy prompt</button>
+      </div>
+      <pre><code id="agentPrompt">Use the Voxly text-to-speech API to add speech to my app.
+
+Base URL: https://phonon-voice.vercel.app/v1
+Auth header: Authorization: Bearer sk-phonon-YOUR_KEY
+Endpoint: POST /audio/speech
+Model: phonon-31m
+Request JSON: {"model":"phonon-31m","input":"Hello!","voice":"Delia","response_format":"mp3"}
+Voices: any OpenAI name (alloy, nova, shimmer, ...) or a Voxly name (Delia, Zoey, Harper, ...).
+Formats: mp3, wav, pcm. Speed: 0.5 to 2.0.
+Docs: https://phonon-voice.vercel.app/docs</code></pre>
+      <p class="prompt-hint">Paste it into any AI agent. It has the URL, key header, model and a ready request.</p>
+    </div>
+  </section>
+
   <nav class="docs-toc" aria-label="On this page">
     <a href="#quickstart">Quickstart</a>
-    <a href="#python">Python</a>
-    <a href="#node">Node</a>
     <a href="#parameters">Parameters</a>
     <a href="#voices">Voices</a>
-    <a href="#formats">Formats</a>
     <a href="#errors">Errors</a>
     <a href="#endpoints">Endpoints</a>
   </nav>
 
   <section id="quickstart" class="doc-section">
     <h2>Quickstart with curl</h2>
-    <p>Create a key on the <a href="/account">Account page</a>, then send text and save the returned audio. The default format is MP3.</p>
+    <p>Create a key on the <a href="/account">Account page</a>, then send text and save the audio. The default format is MP3.</p>
     <div class="code-block">
       <div class="code-head">
         <span>curl</span>
@@ -69,115 +89,46 @@
   }' \
   --output speech.mp3</code></pre>
     </div>
-    <p class="doc-note">Switch <code>response_format</code> to <code>wav</code> or <code>pcm</code> to get uncompressed audio.</p>
-  </section>
-
-  <section id="python" class="doc-section">
-    <h2>OpenAI Python SDK</h2>
-    <p>Install <code>openai</code>, then set <code>base_url</code> to Voxly. The SDK sends the OpenAI request shape; <code>model</code> can be <code>phonon-31m</code>, <code>tts-1</code>, <code>tts-1-hd</code> or <code>gpt-4o-mini-tts</code>.</p>
-    <div class="code-block">
-      <div class="code-head">
-        <span>Python</span>
-        <button type="button" class="copy-chip" data-copy-target="pythonCode">Copy</button>
-      </div>
-<pre><code id="pythonCode">from openai import OpenAI
-
-client = OpenAI(
-    base_url="https://phonon-voice.vercel.app/v1",
-    api_key="sk-phonon-...",
-)
-
-with client.audio.speech.with_streaming_response.create(
-    model="phonon-31m",
-    voice="nova",
-    input="Hello from Voxly! This is an OpenAI-compatible speech request.",
-    response_format="mp3",
-    speed=1.0,
-) as response:
-    response.stream_to_file("speech.mp3")
-
-# Simple call if you only need the bytes:
-# audio = client.audio.speech.create(
-#     model="phonon-31m",
-#     voice="Delia",
-#     input="Hello from Voxly!",
-# )
-# open("speech.mp3", "wb").write(audio.content)</code></pre>
-    </div>
-  </section>
-
-  <section id="node" class="doc-section">
-    <h2>OpenAI Node SDK</h2>
-    <p>Works with the official <code>openai</code> package in Node 18 and newer.</p>
-    <div class="code-block">
-      <div class="code-head">
-        <span>Node.js</span>
-        <button type="button" class="copy-chip" data-copy-target="nodeCode">Copy</button>
-      </div>
-<pre><code id="nodeCode">import fs from "node:fs";
-import OpenAI from "openai";
-
-const client = new OpenAI({
-  baseURL: "https://phonon-voice.vercel.app/v1",
-  apiKey: "sk-phonon-...",
-});
-
-const speech = await client.audio.speech.create({
-  model: "phonon-31m",
-  voice: "nova",
-  input: "Hello from Voxly! This is an OpenAI-compatible speech request.",
-  response_format: "mp3",
-});
-
-const buffer = Buffer.from(await speech.arrayBuffer());
-fs.writeFileSync("speech.mp3", buffer);</code></pre>
-    </div>
+    <p class="doc-note">OpenAI SDKs work too. Set <code>base_url</code> to <code>https://phonon-voice.vercel.app/v1</code> and use model <code>phonon-31m</code>.</p>
   </section>
 
   <section id="parameters" class="doc-section">
     <h2>Request parameters</h2>
-    <p><code>POST https://phonon-voice.vercel.app/v1/audio/speech</code> with a JSON body.</p>
     <div class="table-wrap">
       <table>
         <thead>
-          <tr><th>Field</th><th>Type</th><th>Default</th><th>Notes</th></tr>
+          <tr><th>Field</th><th>Type</th><th>Notes</th></tr>
         </thead>
         <tbody>
           <tr>
             <td data-label="Field"><code>model</code></td>
             <td data-label="Type">string</td>
-            <td data-label="Default"><code>phonon-31m</code></td>
-            <td data-label="Notes">Accepts <code>phonon-31m</code>, <code>tts-1</code>, <code>tts-1-hd</code> and <code>gpt-4o-mini-tts</code>. All use the Voxly voice model.</td>
+            <td data-label="Notes"><code>phonon-31m</code> (default). <code>tts-1</code>, <code>tts-1-hd</code> and <code>gpt-4o-mini-tts</code> also work.</td>
           </tr>
           <tr>
             <td data-label="Field"><code>input</code></td>
             <td data-label="Type">string</td>
-            <td data-label="Default">required</td>
-            <td data-label="Notes">Text to speak. Must not be empty. Maximum 1600 characters.</td>
+            <td data-label="Notes">Text to speak. Required. Up to 1600 characters.</td>
           </tr>
           <tr>
             <td data-label="Field"><code>voice</code></td>
             <td data-label="Type">string</td>
-            <td data-label="Default"><code>Delia</code></td>
-            <td data-label="Notes">An OpenAI voice name (for example <code>nova</code>) or any Voxly voice name (for example <code>Zoey</code>), case-insensitive. Unknown names use <code>Delia</code>.</td>
+            <td data-label="Notes">OpenAI name or Voxly name, case-insensitive. Default <code>Delia</code>.</td>
           </tr>
           <tr>
             <td data-label="Field"><code>response_format</code></td>
             <td data-label="Type">string</td>
-            <td data-label="Default"><code>mp3</code></td>
-            <td data-label="Notes"><code>mp3</code>, <code>wav</code>, <code>pcm</code>. <code>opus</code>, <code>flac</code> and <code>aac</code> work when the server has ffmpeg.</td>
+            <td data-label="Notes"><code>mp3</code> (default), <code>wav</code> or <code>pcm</code>. <code>opus</code>, <code>flac</code> and <code>aac</code> need ffmpeg on the server.</td>
           </tr>
           <tr>
             <td data-label="Field"><code>speed</code></td>
             <td data-label="Type">number</td>
-            <td data-label="Default"><code>1.0</code></td>
-            <td data-label="Notes">Range 0.5 to 2.0. Values outside the range return 400.</td>
+            <td data-label="Notes">0.5 to 2.0. Default <code>1.0</code>.</td>
           </tr>
           <tr>
             <td data-label="Field"><code>instructions</code></td>
             <td data-label="Type">string</td>
-            <td data-label="Default">ignored</td>
-            <td data-label="Notes">Accepted so OpenAI SDK calls do not fail. Voxly does not use it.</td>
+            <td data-label="Notes">Ignored. Accepted for OpenAI SDK calls.</td>
           </tr>
         </tbody>
       </table>
@@ -186,22 +137,8 @@ fs.writeFileSync("speech.mp3", buffer);</code></pre>
 
   <section id="voices" class="doc-section">
     <h2>Voices</h2>
-    <p>Voxly has 37 voices. OpenAI voice names map to a Voxly voice:</p>
-    <div class="table-wrap">
-      <table class="voice-map">
-        <thead><tr><th>OpenAI name</th><th>Voxly voice</th><th>OpenAI name</th><th>Voxly voice</th></tr></thead>
-        <tbody>
-          <tr><td data-label="OpenAI name"><code>alloy</code></td><td data-label="Voxly voice">Harper</td><td data-label="OpenAI name"><code>ash</code></td><td data-label="Voxly voice">Miles</td></tr>
-          <tr><td data-label="OpenAI name"><code>ballad</code></td><td data-label="Voxly voice">Delia</td><td data-label="OpenAI name"><code>balloon</code></td><td data-label="Voxly voice">Zoey</td></tr>
-          <tr><td data-label="OpenAI name"><code>cedar</code></td><td data-label="Voxly voice">Preston</td><td data-label="OpenAI name"><code>coral</code></td><td data-label="Voxly voice">Everly</td></tr>
-          <tr><td data-label="OpenAI name"><code>echo</code></td><td data-label="Voxly voice">Easton</td><td data-label="OpenAI name"><code>fable</code></td><td data-label="Voxly voice">Maeve</td></tr>
-          <tr><td data-label="OpenAI name"><code>onyx</code></td><td data-label="Voxly voice">Russell</td><td data-label="OpenAI name"><code>nova</code></td><td data-label="Voxly voice">Juniper</td></tr>
-          <tr><td data-label="OpenAI name"><code>sage</code></td><td data-label="Voxly voice">Hadley</td><td data-label="OpenAI name"><code>shimmer</code></td><td data-label="Voxly voice">Pippa</td></tr>
-          <tr><td data-label="OpenAI name"><code>verse</code></td><td data-label="Voxly voice">Micah</td><td data-label="OpenAI name"></td><td data-label="Voxly voice"></td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p>You can also pass any Voxly voice name directly, case-insensitive:</p>
+    <p>Voxly has 37 voices. OpenAI names map to Voxly voices: <code>alloy</code> to Harper, <code>ballad</code> to Delia, <code>cedar</code> to Preston, <code>echo</code> to Easton, <code>onyx</code> to Russell, <code>sage</code> to Hadley, <code>verse</code> to Micah, <code>ash</code> to Miles, <code>balloon</code> to Zoey, <code>coral</code> to Everly, <code>fable</code> to Maeve, <code>nova</code> to Juniper and <code>shimmer</code> to Pippa.</p>
+    <p>You can also pass any Voxly voice name directly:</p>
     <p class="voice-names">
       Zoey, Juniper, Everly, Harper, Hadley, Delia, Easton, Micah, Trevor, Russell, Preston, Miles,
       Maeve, Freya, Pippa, Elodie-Rose, Imogen, Lottie, Alfie, Hugh, Edwin, Spencer, Toby, Teddy,
@@ -209,74 +146,31 @@ fs.writeFileSync("speech.mp3", buffer);</code></pre>
       Fennick the Young Elf, The Thing Under the Stairs, Vyrmathrax the Ancient, Grub the Ogre,
       Master Aldric, The Snow Queen, Sir Bramwell, Fairy Godmother
     </p>
-    <p class="doc-note">Call <code>GET /v1/voices</code> with your API key to get the full list with gender, locale, description and traits.</p>
-  </section>
-
-  <section id="formats" class="doc-section">
-    <h2>Response formats</h2>
-    <p>Successful speech requests return audio bytes with the matching <code>Content-Type</code>.</p>
-    <div class="table-wrap">
-      <table>
-        <thead><tr><th>Format</th><th>Content-Type</th><th>Audio</th><th>Availability</th></tr></thead>
-        <tbody>
-          <tr><td data-label="Format"><code>mp3</code> (default)</td><td data-label="Content-Type"><code>audio/mpeg</code></td><td data-label="Audio">MP3, 24 kHz mono, 128 kbps</td><td data-label="Availability">Always. Pure-JS encoder, no extra tools.</td></tr>
-          <tr><td data-label="Format"><code>wav</code></td><td data-label="Content-Type"><code>audio/wav</code></td><td data-label="Audio">RIFF/WAVE, 24 kHz mono, 16-bit PCM</td><td data-label="Availability">Always.</td></tr>
-          <tr><td data-label="Format"><code>pcm</code></td><td data-label="Content-Type"><code>audio/pcm</code></td><td data-label="Audio">Raw signed 16-bit little-endian PCM, 24 kHz mono (no header)</td><td data-label="Availability">Always.</td></tr>
-          <tr><td data-label="Format"><code>opus</code></td><td data-label="Content-Type"><code>audio/ogg</code></td><td data-label="Audio">Ogg Opus, 48 kHz</td><td data-label="Availability">Only when ffmpeg is installed on the server.</td></tr>
-          <tr><td data-label="Format"><code>flac</code></td><td data-label="Content-Type"><code>audio/flac</code></td><td data-label="Audio">FLAC, 24 kHz mono</td><td data-label="Availability">Only when ffmpeg is installed on the server.</td></tr>
-          <tr><td data-label="Format"><code>aac</code></td><td data-label="Content-Type"><code>audio/aac</code></td><td data-label="Audio">AAC (ADTS)</td><td data-label="Availability">Only when ffmpeg is installed on the server.</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p class="doc-note">If ffmpeg is not available, asking for <code>opus</code>, <code>flac</code> or <code>aac</code> returns a 400 error with <code>code: "unsupported_value"</code>. Use <code>mp3</code>, <code>wav</code> or <code>pcm</code>.</p>
+    <p class="doc-note">Call <code>GET /v1/voices</code> with your API key for the full list with details.</p>
   </section>
 
   <section id="errors" class="doc-section">
     <h2>Errors and limits</h2>
-    <p>Errors use the OpenAI error shape:</p>
-    <div class="code-block">
-      <div class="code-head">
-        <span>JSON</span>
-        <button type="button" class="copy-chip" data-copy-target="errorCode">Copy</button>
-      </div>
-<pre><code id="errorCode">{
-  "error": {
-    "message": "Incorrect API key provided. The key is invalid or was revoked.",
-    "type": "invalid_request_error",
-    "param": null,
-    "code": "invalid_api_key"
-  }
-}</code></pre>
-    </div>
+    <p>Errors use the OpenAI shape: <code>{"error":{"message":"...","type":"invalid_request_error","code":"..."}}</code>.</p>
     <div class="table-wrap">
       <table>
-        <thead><tr><th>Status</th><th>When</th><th><code>type</code> / <code>code</code></th></tr></thead>
+        <thead><tr><th>Status</th><th>When</th></tr></thead>
         <tbody>
-          <tr><td data-label="Status"><code>400</code></td><td data-label="When">Missing or empty <code>input</code>, input over 1600 characters, bad <code>speed</code>, bad <code>response_format</code>, broken JSON.</td><td data-label="type / code"><code>invalid_request_error</code>; <code>missing_required_parameter</code>, <code>invalid_type</code>, <code>invalid_value</code>, <code>invalid_json</code>, <code>unsupported_value</code></td></tr>
-          <tr><td data-label="Status"><code>401</code></td><td data-label="When">Missing, invalid or revoked API key.</td><td data-label="type / code"><code>invalid_request_error</code> / <code>invalid_api_key</code></td></tr>
-          <tr><td data-label="Status"><code>404</code></td><td data-label="When">Unknown path under <code>/v1</code>.</td><td data-label="type / code"><code>invalid_request_error</code> / <code>not_found</code></td></tr>
-          <tr><td data-label="Status"><code>429</code></td><td data-label="When">Too many requests for this key (default 60 per minute).</td><td data-label="type / code"><code>requests</code> / <code>rate_limit_exceeded</code></td></tr>
-          <tr><td data-label="Status"><code>500</code></td><td data-label="When">Unexpected server error or audio encoding failure.</td><td data-label="type / code"><code>server_error</code> / <code>internal_error</code>, <code>encoding_failed</code></td></tr>
-          <tr><td data-label="Status"><code>502</code></td><td data-label="When">The speech engine is unavailable or returned an invalid reply.</td><td data-label="type / code"><code>api_error</code> / <code>backend_unavailable</code>, <code>backend_error</code></td></tr>
+          <tr><td data-label="Status"><code>400</code></td><td data-label="When">Bad input, unsupported format or broken JSON.</td></tr>
+          <tr><td data-label="Status"><code>401</code></td><td data-label="When">Missing, invalid or revoked API key.</td></tr>
+          <tr><td data-label="Status"><code>404</code></td><td data-label="When">Unknown path under <code>/v1</code>.</td></tr>
+          <tr><td data-label="Status"><code>429</code></td><td data-label="When">Over 60 requests per minute for this key.</td></tr>
+          <tr><td data-label="Status"><code>500</code> / <code>502</code></td><td data-label="When">Server or speech engine error. Try again.</td></tr>
         </tbody>
       </table>
     </div>
-    <p class="doc-note">Rate limit: 60 requests per minute per API key. A 429 response includes a <code>Retry-After</code> header (seconds). Usage counters on the Account page count requests that returned audio.</p>
+    <p class="doc-note">Rate limit: 60 requests per minute per key. A 429 reply includes a <code>Retry-After</code> header.</p>
   </section>
 
   <section id="endpoints" class="doc-section">
     <h2>Other endpoints</h2>
-    <div class="table-wrap">
-      <table>
-        <thead><tr><th>Method</th><th>Path</th><th>Returns</th></tr></thead>
-        <tbody>
-          <tr><td data-label="Method"><code>POST</code></td><td data-label="Path"><code>/v1/audio/speech</code></td><td data-label="Returns">Audio bytes for the requested format.</td></tr>
-          <tr><td data-label="Method"><code>GET</code></td><td data-label="Path"><code>/v1/models</code></td><td data-label="Returns">OpenAI-style model list with <code>phonon-31m</code>, <code>tts-1</code>, <code>tts-1-hd</code> and <code>gpt-4o-mini-tts</code>.</td></tr>
-          <tr><td data-label="Method"><code>GET</code></td><td data-label="Path"><code>/v1/voices</code></td><td data-label="Returns">All 37 Voxly voices (gender, locale, age, description, traits, use cases) and the OpenAI voice map.</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p>All <code>/v1</code> endpoints need <code>Authorization: Bearer sk-phonon-…</code>. CORS is open: browsers may call the API with <code>Authorization</code> and <code>Content-Type</code> headers. Base URL for SDKs: <code>https://phonon-voice.vercel.app/v1</code>.</p>
+    <p><code>GET /v1/models</code> lists the model names. <code>GET /v1/voices</code> lists all 37 voices and the OpenAI voice map.</p>
+    <p>All <code>/v1</code> endpoints need <code>Authorization: Bearer sk-phonon-…</code>. CORS is open.</p>
   </section>
 
   <footer class="docs-foot">
