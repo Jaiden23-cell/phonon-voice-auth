@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>API docs · Phonon 31M</title>
-<meta name="description" content="OpenAI-compatible text-to-speech API for Phonon Voice: curl, Python and Node examples.">
+<title>API docs · Voxly</title>
+<meta name="description" content="OpenAI-compatible text-to-speech API for Voxly: curl, Python and Node examples.">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-32x32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -14,7 +14,7 @@
 </head>
 <body>
 <header class="top">
-  <a class="brand" href="/"><img class="brand-mark" src="/favicon.svg" alt="" width="22" height="22">Phonon 31M</a>
+  <a class="brand" href="/"><img class="brand-mark" src="/favicon.svg" alt="" width="22" height="22">Voxly</a>
   <nav class="page-nav" aria-label="Site">
     <a href="/">Voice</a>
     <a href="/docs" class="on" aria-current="page">Docs</a>
@@ -26,7 +26,7 @@
   <section class="docs-intro">
     <p class="eyebrow">Text-to-speech API</p>
     <h1>One request. <em>Playable speech.</em></h1>
-    <p class="docs-lede">Phonon 31M speaks through an OpenAI-compatible Speech API. Use your OpenAI Python or Node client, or plain HTTP from any language.</p>
+    <p class="docs-lede">Voxly speaks through an OpenAI-compatible Speech API. Use your OpenAI Python or Node client, or plain HTTP from any language.</p>
     <div class="docs-cta">
       <a class="btn btn-primary" href="/account">Create an API key</a>
       <a class="btn btn-ghost" href="#quickstart">Jump to quickstart</a>
@@ -74,7 +74,7 @@
 
   <section id="python" class="doc-section">
     <h2>OpenAI Python SDK</h2>
-    <p>Install <code>openai</code>, then set <code>base_url</code> to Phonon. The SDK sends the OpenAI request shape; <code>model</code> can be <code>phonon-31m</code>, <code>tts-1</code>, <code>tts-1-hd</code> or <code>gpt-4o-mini-tts</code>.</p>
+    <p>Install <code>openai</code>, then set <code>base_url</code> to Voxly. The SDK sends the OpenAI request shape; <code>model</code> can be <code>phonon-31m</code>, <code>tts-1</code>, <code>tts-1-hd</code> or <code>gpt-4o-mini-tts</code>.</p>
     <div class="code-block">
       <div class="code-head">
         <span>Python</span>
@@ -90,7 +90,7 @@ client = OpenAI(
 with client.audio.speech.with_streaming_response.create(
     model="phonon-31m",
     voice="nova",
-    input="Hello from Phonon! This is an OpenAI-compatible speech request.",
+    input="Hello from Voxly! This is an OpenAI-compatible speech request.",
     response_format="mp3",
     speed=1.0,
 ) as response:
@@ -100,7 +100,7 @@ with client.audio.speech.with_streaming_response.create(
 # audio = client.audio.speech.create(
 #     model="phonon-31m",
 #     voice="Delia",
-#     input="Hello from Phonon!",
+#     input="Hello from Voxly!",
 # )
 # open("speech.mp3", "wb").write(audio.content)</code></pre>
     </div>
@@ -125,7 +125,7 @@ const client = new OpenAI({
 const speech = await client.audio.speech.create({
   model: "phonon-31m",
   voice: "nova",
-  input: "Hello from Phonon! This is an OpenAI-compatible speech request.",
+  input: "Hello from Voxly! This is an OpenAI-compatible speech request.",
   response_format: "mp3",
 });
 
@@ -147,7 +147,7 @@ fs.writeFileSync("speech.mp3", buffer);</code></pre>
             <td data-label="Field"><code>model</code></td>
             <td data-label="Type">string</td>
             <td data-label="Default"><code>phonon-31m</code></td>
-            <td data-label="Notes">Accepts <code>phonon-31m</code>, <code>tts-1</code>, <code>tts-1-hd</code> and <code>gpt-4o-mini-tts</code>. All use the Phonon 31M voice model.</td>
+            <td data-label="Notes">Accepts <code>phonon-31m</code>, <code>tts-1</code>, <code>tts-1-hd</code> and <code>gpt-4o-mini-tts</code>. All use the Voxly voice model.</td>
           </tr>
           <tr>
             <td data-label="Field"><code>input</code></td>
@@ -159,7 +159,7 @@ fs.writeFileSync("speech.mp3", buffer);</code></pre>
             <td data-label="Field"><code>voice</code></td>
             <td data-label="Type">string</td>
             <td data-label="Default"><code>Delia</code></td>
-            <td data-label="Notes">An OpenAI voice name (for example <code>nova</code>) or any Phonon voice name (for example <code>Zoey</code>), case-insensitive. Unknown names use <code>Delia</code>.</td>
+            <td data-label="Notes">An OpenAI voice name (for example <code>nova</code>) or any Voxly voice name (for example <code>Zoey</code>), case-insensitive. Unknown names use <code>Delia</code>.</td>
           </tr>
           <tr>
             <td data-label="Field"><code>response_format</code></td>
@@ -177,7 +177,7 @@ fs.writeFileSync("speech.mp3", buffer);</code></pre>
             <td data-label="Field"><code>instructions</code></td>
             <td data-label="Type">string</td>
             <td data-label="Default">ignored</td>
-            <td data-label="Notes">Accepted so OpenAI SDK calls do not fail. Phonon does not use it.</td>
+            <td data-label="Notes">Accepted so OpenAI SDK calls do not fail. Voxly does not use it.</td>
           </tr>
         </tbody>
       </table>
@@ -186,22 +186,22 @@ fs.writeFileSync("speech.mp3", buffer);</code></pre>
 
   <section id="voices" class="doc-section">
     <h2>Voices</h2>
-    <p>Phonon has 37 voices. OpenAI voice names map to a Phonon voice:</p>
+    <p>Voxly has 37 voices. OpenAI voice names map to a Voxly voice:</p>
     <div class="table-wrap">
       <table class="voice-map">
-        <thead><tr><th>OpenAI name</th><th>Phonon voice</th><th>OpenAI name</th><th>Phonon voice</th></tr></thead>
+        <thead><tr><th>OpenAI name</th><th>Voxly voice</th><th>OpenAI name</th><th>Voxly voice</th></tr></thead>
         <tbody>
-          <tr><td data-label="OpenAI name"><code>alloy</code></td><td data-label="Phonon voice">Harper</td><td data-label="OpenAI name"><code>ash</code></td><td data-label="Phonon voice">Miles</td></tr>
-          <tr><td data-label="OpenAI name"><code>ballad</code></td><td data-label="Phonon voice">Delia</td><td data-label="OpenAI name"><code>balloon</code></td><td data-label="Phonon voice">Zoey</td></tr>
-          <tr><td data-label="OpenAI name"><code>cedar</code></td><td data-label="Phonon voice">Preston</td><td data-label="OpenAI name"><code>coral</code></td><td data-label="Phonon voice">Everly</td></tr>
-          <tr><td data-label="OpenAI name"><code>echo</code></td><td data-label="Phonon voice">Easton</td><td data-label="OpenAI name"><code>fable</code></td><td data-label="Phonon voice">Maeve</td></tr>
-          <tr><td data-label="OpenAI name"><code>onyx</code></td><td data-label="Phonon voice">Russell</td><td data-label="OpenAI name"><code>nova</code></td><td data-label="Phonon voice">Juniper</td></tr>
-          <tr><td data-label="OpenAI name"><code>sage</code></td><td data-label="Phonon voice">Hadley</td><td data-label="OpenAI name"><code>shimmer</code></td><td data-label="Phonon voice">Pippa</td></tr>
-          <tr><td data-label="OpenAI name"><code>verse</code></td><td data-label="Phonon voice">Micah</td><td data-label="OpenAI name"></td><td data-label="Phonon voice"></td></tr>
+          <tr><td data-label="OpenAI name"><code>alloy</code></td><td data-label="Voxly voice">Harper</td><td data-label="OpenAI name"><code>ash</code></td><td data-label="Voxly voice">Miles</td></tr>
+          <tr><td data-label="OpenAI name"><code>ballad</code></td><td data-label="Voxly voice">Delia</td><td data-label="OpenAI name"><code>balloon</code></td><td data-label="Voxly voice">Zoey</td></tr>
+          <tr><td data-label="OpenAI name"><code>cedar</code></td><td data-label="Voxly voice">Preston</td><td data-label="OpenAI name"><code>coral</code></td><td data-label="Voxly voice">Everly</td></tr>
+          <tr><td data-label="OpenAI name"><code>echo</code></td><td data-label="Voxly voice">Easton</td><td data-label="OpenAI name"><code>fable</code></td><td data-label="Voxly voice">Maeve</td></tr>
+          <tr><td data-label="OpenAI name"><code>onyx</code></td><td data-label="Voxly voice">Russell</td><td data-label="OpenAI name"><code>nova</code></td><td data-label="Voxly voice">Juniper</td></tr>
+          <tr><td data-label="OpenAI name"><code>sage</code></td><td data-label="Voxly voice">Hadley</td><td data-label="OpenAI name"><code>shimmer</code></td><td data-label="Voxly voice">Pippa</td></tr>
+          <tr><td data-label="OpenAI name"><code>verse</code></td><td data-label="Voxly voice">Micah</td><td data-label="OpenAI name"></td><td data-label="Voxly voice"></td></tr>
         </tbody>
       </table>
     </div>
-    <p>You can also pass any Phonon voice name directly, case-insensitive:</p>
+    <p>You can also pass any Voxly voice name directly, case-insensitive:</p>
     <p class="voice-names">
       Zoey, Juniper, Everly, Harper, Hadley, Delia, Easton, Micah, Trevor, Russell, Preston, Miles,
       Maeve, Freya, Pippa, Elodie-Rose, Imogen, Lottie, Alfie, Hugh, Edwin, Spencer, Toby, Teddy,
@@ -272,7 +272,7 @@ fs.writeFileSync("speech.mp3", buffer);</code></pre>
         <tbody>
           <tr><td data-label="Method"><code>POST</code></td><td data-label="Path"><code>/v1/audio/speech</code></td><td data-label="Returns">Audio bytes for the requested format.</td></tr>
           <tr><td data-label="Method"><code>GET</code></td><td data-label="Path"><code>/v1/models</code></td><td data-label="Returns">OpenAI-style model list with <code>phonon-31m</code>, <code>tts-1</code>, <code>tts-1-hd</code> and <code>gpt-4o-mini-tts</code>.</td></tr>
-          <tr><td data-label="Method"><code>GET</code></td><td data-label="Path"><code>/v1/voices</code></td><td data-label="Returns">All 37 Phonon voices (gender, locale, age, description, traits, use cases) and the OpenAI voice map.</td></tr>
+          <tr><td data-label="Method"><code>GET</code></td><td data-label="Path"><code>/v1/voices</code></td><td data-label="Returns">All 37 Voxly voices (gender, locale, age, description, traits, use cases) and the OpenAI voice map.</td></tr>
         </tbody>
       </table>
     </div>
@@ -280,7 +280,7 @@ fs.writeFileSync("speech.mp3", buffer);</code></pre>
   </section>
 
   <footer class="docs-foot">
-    <p>Phonon 31M · <a href="/account">Account</a> · <a href="/docs">Docs</a> · <a href="/">Voice</a></p>
+    <p>Voxly · <a href="/account">Account</a> · <a href="/docs">Docs</a> · <a href="/">Voice</a></p>
   </footer>
 </main>
 
