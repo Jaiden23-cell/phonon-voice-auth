@@ -102,9 +102,36 @@
     <div><span class="label">voice</span><b id="statVoice">Delia</b></div>
   </section>
 
+  <section class="history-section" id="history" aria-labelledby="historyTitle">
+    <div class="history-head">
+      <div>
+        <span class="label">Your clips</span>
+        <h2 class="history-title" id="historyTitle">History</h2>
+        <p class="history-sub">Signed-in clips are saved to your private storage. Signed-out clips are not saved.</p>
+      </div>
+      <div class="history-usage" id="historyUsage" hidden>
+        <span class="history-usage-text" id="historyUsageText">0 MB of 200 MB</span>
+        <div class="usage-bar" id="historyUsageBar" role="progressbar" aria-label="Storage used" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="historyUsageFill"></span></div>
+        <span class="history-count" id="historyCount"></span>
+      </div>
+    </div>
+
+    <div class="history-signed-out" id="historySignedOut" hidden>
+      <p>Sign in to save clips, play them later and download them.</p>
+      <a class="history-signin" href="/signup">Sign in or create an account</a>
+    </div>
+
+    <div id="historySignedIn" hidden>
+      <p class="history-empty" id="historyEmpty" hidden>No clips yet. Speak a line and it will show up here.</p>
+      <p class="history-error" id="historyError" role="alert" hidden></p>
+      <ul class="clip-list" id="historyList" aria-label="Your saved clips"></ul>
+      <button type="button" class="history-more" id="historyMore" hidden>Load more</button>
+    </div>
+  </section>
+
   <footer class="foot">
     <p>Phonon 31M, made by Gradium, Apache 2.0. Runs on the Azula sandbox on one CPU core, with no GPU.</p>
-    <p class="foot-links"><a href="/docs">API docs</a> · <a href="/account">Account</a></p>
+    <p class="foot-links"><a href="/docs">API docs</a> · <a href="/account">Account</a> · <a href="/#history">History</a></p>
   </footer>
 </main>
 
