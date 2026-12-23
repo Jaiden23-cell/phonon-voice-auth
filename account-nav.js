@@ -44,6 +44,7 @@
         await client.signOut();
       } catch {}
       renderSignedOut();
+      window.dispatchEvent(new Event("phonon-auth-changed"));
     });
 
     nav.append(link("/docs", "Docs"), link("/#history", "History"), link("/account", "Account"), who, out);
