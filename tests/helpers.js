@@ -8,6 +8,7 @@ import { openDatabase } from "../server/db.js";
 import { createAuthOptions } from "../server/auth-config.js";
 import { migrateDatabase } from "../server/migrate.js";
 import { createApp } from "../server/app.js";
+import { createFakeS3 } from "./fake-s3.js";
 
 // Cloudflare Turnstile always-pass test keys (documented by Cloudflare).
 export const TEST_TURNSTILE_SITE_KEY = "1x00000000000000000000AA";
@@ -92,6 +93,9 @@ export async function createTestContext(options = {}) {
   });
   await migrateDatabase(authOptions);
   const auth = betterAuth(authOptions);
+  // Tests get an in-memory S3 client by default. Pass s3Client: null to test
+  // the unconfigured storage path.
+  const s3 = options.s3Client === undefined ? createFakeS3(options.s3Options) : options.s3Client;
   const app = createApp({
     auth,
     db,
@@ -99,6 +103,8 @@ export async function createTestContext(options = {}) {
     ffmpegAvailable: options.ffmpegAvailable ?? false,
     now: options.now,
     fetchImpl: options.voiceFetchImpl,
+    s3Client: s3,
+    s3Bucket: options.s3Bucket ?? "test-bucket",
   });
   return {
     env,
@@ -106,6 +112,7 @@ export async function createTestContext(options = {}) {
     authOptions,
     auth,
     app,
+    s3,
     close: () => {
       try {
         db.close();
@@ -121,14 +128,6 @@ export function authHeaders(extra = {}) {
     "x-captcha-response": GOOD_TURNSTILE_TOKEN,
     ...extra,
   };
-}
-
-export async function postJson(app, pathname, body, headers = {}) {
-  return app.request(pathname, {
-    method: "POST",
-    headers: authHeaders(headers),
-    body: JSON.stringify(body),
-  });
 }
 
 export function cookieFrom(response) {
@@ -176,7 +175,6 @@ export async function createApiKeyViaApi(app, cookie, name = "Test key") {
   return response.json();
 }
 
-// Float32 little-endian samples used by the mock voice backend.
 export const TEST_PCM_FLOATS = [0, 0.5, -0.5, 1, -1, 0.25, -0.25, 0];
 
 export function pcmBase64FromFloats(floats) {
@@ -224,7 +222,7 @@ export async function startMockVoiceBackend(options = {}) {
   await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
   const { port } = server.address();
   return {
-    url: `http://127.0.0.1:${port}`,
+    url: `http://127.0.0.1:${port}/turnstile/v0/siteverify`,
     requests,
     close: () => new Promise((resolve) => server.close(resolve)),
   };
