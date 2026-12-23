@@ -5,14 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>API docs · Phonon 31M</title>
 <meta name="description" content="OpenAI-compatible text-to-speech API for Phonon Voice: curl, Python and Node examples.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232238D8'/%3E%3Cg stroke='%23E9EDE6' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M8 13v6M13 9v14M18 6v20M23 11v10M28 14v4'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32x32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/signup.css">
 <link rel="stylesheet" href="/docs.css">
 </head>
 <body>
 <header class="top">
-  <a class="brand" href="/">Phonon 31M</a>
+  <a class="brand" href="/"><img class="brand-mark" src="/favicon.svg" alt="" width="22" height="22">Phonon 31M</a>
   <nav class="page-nav" aria-label="Site">
     <a href="/">Voice</a>
     <a href="/docs" class="on" aria-current="page">Docs</a>
@@ -142,40 +144,40 @@ fs.writeFileSync("speech.mp3", buffer);</code></pre>
         </thead>
         <tbody>
           <tr>
-            <td><code>model</code></td>
-            <td>string</td>
-            <td><code>phonon-31m</code></td>
-            <td>Accepts <code>phonon-31m</code>, <code>tts-1</code>, <code>tts-1-hd</code> and <code>gpt-4o-mini-tts</code>. All use the Phonon 31M voice model.</td>
+            <td data-label="Field"><code>model</code></td>
+            <td data-label="Type">string</td>
+            <td data-label="Default"><code>phonon-31m</code></td>
+            <td data-label="Notes">Accepts <code>phonon-31m</code>, <code>tts-1</code>, <code>tts-1-hd</code> and <code>gpt-4o-mini-tts</code>. All use the Phonon 31M voice model.</td>
           </tr>
           <tr>
-            <td><code>input</code></td>
-            <td>string</td>
-            <td>required</td>
-            <td>Text to speak. Must not be empty. Maximum 1600 characters.</td>
+            <td data-label="Field"><code>input</code></td>
+            <td data-label="Type">string</td>
+            <td data-label="Default">required</td>
+            <td data-label="Notes">Text to speak. Must not be empty. Maximum 1600 characters.</td>
           </tr>
           <tr>
-            <td><code>voice</code></td>
-            <td>string</td>
-            <td><code>Delia</code></td>
-            <td>An OpenAI voice name (for example <code>nova</code>) or any Phonon voice name (for example <code>Zoey</code>), case-insensitive. Unknown names use <code>Delia</code>.</td>
+            <td data-label="Field"><code>voice</code></td>
+            <td data-label="Type">string</td>
+            <td data-label="Default"><code>Delia</code></td>
+            <td data-label="Notes">An OpenAI voice name (for example <code>nova</code>) or any Phonon voice name (for example <code>Zoey</code>), case-insensitive. Unknown names use <code>Delia</code>.</td>
           </tr>
           <tr>
-            <td><code>response_format</code></td>
-            <td>string</td>
-            <td><code>mp3</code></td>
-            <td><code>mp3</code>, <code>wav</code>, <code>pcm</code>. <code>opus</code>, <code>flac</code> and <code>aac</code> work when the server has ffmpeg.</td>
+            <td data-label="Field"><code>response_format</code></td>
+            <td data-label="Type">string</td>
+            <td data-label="Default"><code>mp3</code></td>
+            <td data-label="Notes"><code>mp3</code>, <code>wav</code>, <code>pcm</code>. <code>opus</code>, <code>flac</code> and <code>aac</code> work when the server has ffmpeg.</td>
           </tr>
           <tr>
-            <td><code>speed</code></td>
-            <td>number</td>
-            <td><code>1.0</code></td>
-            <td>Range 0.5 to 2.0. Values outside the range return 400.</td>
+            <td data-label="Field"><code>speed</code></td>
+            <td data-label="Type">number</td>
+            <td data-label="Default"><code>1.0</code></td>
+            <td data-label="Notes">Range 0.5 to 2.0. Values outside the range return 400.</td>
           </tr>
           <tr>
-            <td><code>instructions</code></td>
-            <td>string</td>
-            <td>ignored</td>
-            <td>Accepted so OpenAI SDK calls do not fail. Phonon does not use it.</td>
+            <td data-label="Field"><code>instructions</code></td>
+            <td data-label="Type">string</td>
+            <td data-label="Default">ignored</td>
+            <td data-label="Notes">Accepted so OpenAI SDK calls do not fail. Phonon does not use it.</td>
           </tr>
         </tbody>
       </table>
@@ -189,13 +191,13 @@ fs.writeFileSync("speech.mp3", buffer);</code></pre>
       <table class="voice-map">
         <thead><tr><th>OpenAI name</th><th>Phonon voice</th><th>OpenAI name</th><th>Phonon voice</th></tr></thead>
         <tbody>
-          <tr><td><code>alloy</code></td><td>Harper</td><td><code>ash</code></td><td>Miles</td></tr>
-          <tr><td><code>ballad</code></td><td>Delia</td><td><code>balloon</code></td><td>Zoey</td></tr>
-          <tr><td><code>cedar</code></td><td>Preston</td><td><code>coral</code></td><td>Everly</td></tr>
-          <tr><td><code>echo</code></td><td>Easton</td><td><code>fable</code></td><td>Maeve</td></tr>
-          <tr><td><code>onyx</code></td><td>Russell</td><td><code>nova</code></td><td>Juniper</td></tr>
-          <tr><td><code>sage</code></td><td>Hadley</td><td><code>shimmer</code></td><td>Pippa</td></tr>
-          <tr><td><code>verse</code></td><td>Micah</td><td></td><td></td></tr>
+          <tr><td data-label="OpenAI name"><code>alloy</code></td><td data-label="Phonon voice">Harper</td><td data-label="OpenAI name"><code>ash</code></td><td data-label="Phonon voice">Miles</td></tr>
+          <tr><td data-label="OpenAI name"><code>ballad</code></td><td data-label="Phonon voice">Delia</td><td data-label="OpenAI name"><code>balloon</code></td><td data-label="Phonon voice">Zoey</td></tr>
+          <tr><td data-label="OpenAI name"><code>cedar</code></td><td data-label="Phonon voice">Preston</td><td data-label="OpenAI name"><code>coral</code></td><td data-label="Phonon voice">Everly</td></tr>
+          <tr><td data-label="OpenAI name"><code>echo</code></td><td data-label="Phonon voice">Easton</td><td data-label="OpenAI name"><code>fable</code></td><td data-label="Phonon voice">Maeve</td></tr>
+          <tr><td data-label="OpenAI name"><code>onyx</code></td><td data-label="Phonon voice">Russell</td><td data-label="OpenAI name"><code>nova</code></td><td data-label="Phonon voice">Juniper</td></tr>
+          <tr><td data-label="OpenAI name"><code>sage</code></td><td data-label="Phonon voice">Hadley</td><td data-label="OpenAI name"><code>shimmer</code></td><td data-label="Phonon voice">Pippa</td></tr>
+          <tr><td data-label="OpenAI name"><code>verse</code></td><td data-label="Phonon voice">Micah</td><td data-label="OpenAI name"></td><td data-label="Phonon voice"></td></tr>
         </tbody>
       </table>
     </div>
@@ -217,12 +219,12 @@ fs.writeFileSync("speech.mp3", buffer);</code></pre>
       <table>
         <thead><tr><th>Format</th><th>Content-Type</th><th>Audio</th><th>Availability</th></tr></thead>
         <tbody>
-          <tr><td><code>mp3</code> (default)</td><td><code>audio/mpeg</code></td><td>MP3, 24 kHz mono, 128 kbps</td><td>Always. Pure-JS encoder, no extra tools.</td></tr>
-          <tr><td><code>wav</code></td><td><code>audio/wav</code></td><td>RIFF/WAVE, 24 kHz mono, 16-bit PCM</td><td>Always.</td></tr>
-          <tr><td><code>pcm</code></td><td><code>audio/pcm</code></td><td>Raw signed 16-bit little-endian PCM, 24 kHz mono (no header)</td><td>Always.</td></tr>
-          <tr><td><code>opus</code></td><td><code>audio/ogg</code></td><td>Ogg Opus, 48 kHz</td><td>Only when ffmpeg is installed on the server.</td></tr>
-          <tr><td><code>flac</code></td><td><code>audio/flac</code></td><td>FLAC, 24 kHz mono</td><td>Only when ffmpeg is installed on the server.</td></tr>
-          <tr><td><code>aac</code></td><td><code>audio/aac</code></td><td>AAC (ADTS)</td><td>Only when ffmpeg is installed on the server.</td></tr>
+          <tr><td data-label="Format"><code>mp3</code> (default)</td><td data-label="Content-Type"><code>audio/mpeg</code></td><td data-label="Audio">MP3, 24 kHz mono, 128 kbps</td><td data-label="Availability">Always. Pure-JS encoder, no extra tools.</td></tr>
+          <tr><td data-label="Format"><code>wav</code></td><td data-label="Content-Type"><code>audio/wav</code></td><td data-label="Audio">RIFF/WAVE, 24 kHz mono, 16-bit PCM</td><td data-label="Availability">Always.</td></tr>
+          <tr><td data-label="Format"><code>pcm</code></td><td data-label="Content-Type"><code>audio/pcm</code></td><td data-label="Audio">Raw signed 16-bit little-endian PCM, 24 kHz mono (no header)</td><td data-label="Availability">Always.</td></tr>
+          <tr><td data-label="Format"><code>opus</code></td><td data-label="Content-Type"><code>audio/ogg</code></td><td data-label="Audio">Ogg Opus, 48 kHz</td><td data-label="Availability">Only when ffmpeg is installed on the server.</td></tr>
+          <tr><td data-label="Format"><code>flac</code></td><td data-label="Content-Type"><code>audio/flac</code></td><td data-label="Audio">FLAC, 24 kHz mono</td><td data-label="Availability">Only when ffmpeg is installed on the server.</td></tr>
+          <tr><td data-label="Format"><code>aac</code></td><td data-label="Content-Type"><code>audio/aac</code></td><td data-label="Audio">AAC (ADTS)</td><td data-label="Availability">Only when ffmpeg is installed on the server.</td></tr>
         </tbody>
       </table>
     </div>
@@ -250,12 +252,12 @@ fs.writeFileSync("speech.mp3", buffer);</code></pre>
       <table>
         <thead><tr><th>Status</th><th>When</th><th><code>type</code> / <code>code</code></th></tr></thead>
         <tbody>
-          <tr><td><code>400</code></td><td>Missing or empty <code>input</code>, input over 1600 characters, bad <code>speed</code>, bad <code>response_format</code>, broken JSON.</td><td><code>invalid_request_error</code>; <code>missing_required_parameter</code>, <code>invalid_type</code>, <code>invalid_value</code>, <code>invalid_json</code>, <code>unsupported_value</code></td></tr>
-          <tr><td><code>401</code></td><td>Missing, invalid or revoked API key.</td><td><code>invalid_request_error</code> / <code>invalid_api_key</code></td></tr>
-          <tr><td><code>404</code></td><td>Unknown path under <code>/v1</code>.</td><td><code>invalid_request_error</code> / <code>not_found</code></td></tr>
-          <tr><td><code>429</code></td><td>Too many requests for this key (default 60 per minute).</td><td><code>requests</code> / <code>rate_limit_exceeded</code></td></tr>
-          <tr><td><code>500</code></td><td>Unexpected server error or audio encoding failure.</td><td><code>server_error</code> / <code>internal_error</code>, <code>encoding_failed</code></td></tr>
-          <tr><td><code>502</code></td><td>The speech engine is unavailable or returned an invalid reply.</td><td><code>api_error</code> / <code>backend_unavailable</code>, <code>backend_error</code></td></tr>
+          <tr><td data-label="Status"><code>400</code></td><td data-label="When">Missing or empty <code>input</code>, input over 1600 characters, bad <code>speed</code>, bad <code>response_format</code>, broken JSON.</td><td data-label="type / code"><code>invalid_request_error</code>; <code>missing_required_parameter</code>, <code>invalid_type</code>, <code>invalid_value</code>, <code>invalid_json</code>, <code>unsupported_value</code></td></tr>
+          <tr><td data-label="Status"><code>401</code></td><td data-label="When">Missing, invalid or revoked API key.</td><td data-label="type / code"><code>invalid_request_error</code> / <code>invalid_api_key</code></td></tr>
+          <tr><td data-label="Status"><code>404</code></td><td data-label="When">Unknown path under <code>/v1</code>.</td><td data-label="type / code"><code>invalid_request_error</code> / <code>not_found</code></td></tr>
+          <tr><td data-label="Status"><code>429</code></td><td data-label="When">Too many requests for this key (default 60 per minute).</td><td data-label="type / code"><code>requests</code> / <code>rate_limit_exceeded</code></td></tr>
+          <tr><td data-label="Status"><code>500</code></td><td data-label="When">Unexpected server error or audio encoding failure.</td><td data-label="type / code"><code>server_error</code> / <code>internal_error</code>, <code>encoding_failed</code></td></tr>
+          <tr><td data-label="Status"><code>502</code></td><td data-label="When">The speech engine is unavailable or returned an invalid reply.</td><td data-label="type / code"><code>api_error</code> / <code>backend_unavailable</code>, <code>backend_error</code></td></tr>
         </tbody>
       </table>
     </div>
@@ -268,9 +270,9 @@ fs.writeFileSync("speech.mp3", buffer);</code></pre>
       <table>
         <thead><tr><th>Method</th><th>Path</th><th>Returns</th></tr></thead>
         <tbody>
-          <tr><td><code>POST</code></td><td><code>/v1/audio/speech</code></td><td>Audio bytes for the requested format.</td></tr>
-          <tr><td><code>GET</code></td><td><code>/v1/models</code></td><td>OpenAI-style model list with <code>phonon-31m</code>, <code>tts-1</code>, <code>tts-1-hd</code> and <code>gpt-4o-mini-tts</code>.</td></tr>
-          <tr><td><code>GET</code></td><td><code>/v1/voices</code></td><td>All 37 Phonon voices (gender, locale, age, description, traits, use cases) and the OpenAI voice map.</td></tr>
+          <tr><td data-label="Method"><code>POST</code></td><td data-label="Path"><code>/v1/audio/speech</code></td><td data-label="Returns">Audio bytes for the requested format.</td></tr>
+          <tr><td data-label="Method"><code>GET</code></td><td data-label="Path"><code>/v1/models</code></td><td data-label="Returns">OpenAI-style model list with <code>phonon-31m</code>, <code>tts-1</code>, <code>tts-1-hd</code> and <code>gpt-4o-mini-tts</code>.</td></tr>
+          <tr><td data-label="Method"><code>GET</code></td><td data-label="Path"><code>/v1/voices</code></td><td data-label="Returns">All 37 Phonon voices (gender, locale, age, description, traits, use cases) and the OpenAI voice map.</td></tr>
         </tbody>
       </table>
     </div>
