@@ -120,6 +120,27 @@ with client.audio.speech.with_streaming_response.create(
       <p class="keys-empty" id="keysEmpty" hidden>No API keys yet. Create one above to start.</p>
       <ul class="key-list" id="keyList" aria-label="API keys"></ul>
     </section>
+
+    <!-- Storage and recent clips -->
+    <section class="panel storage-panel" aria-labelledby="storageTitle">
+      <div class="panel-head">
+        <div>
+          <h2 class="panel-title" id="storageTitle">Storage and clips</h2>
+          <p class="panel-sub">Saved clips count toward your storage limit. Delete a clip to free space.</p>
+        </div>
+        <a class="doc-link" href="/#history">Full history →</a>
+      </div>
+      <p class="form-error" id="storageError" role="alert" hidden></p>
+      <div class="storage-usage" id="accountUsage" hidden>
+        <div class="storage-usage-row">
+          <span class="storage-usage-text" id="accountUsageText">0 MB of 200 MB</span>
+          <span class="storage-usage-count" id="accountUsageCount"></span>
+        </div>
+        <div class="usage-bar" id="accountUsageBar" role="progressbar" aria-label="Storage used" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="accountUsageFill"></span></div>
+      </div>
+      <p class="keys-empty" id="accountClipsEmpty" hidden>No clips yet. Speak a line on the voice page and it will show up here.</p>
+      <ul class="clip-list account-clip-list" id="accountClipList" aria-label="Recent clips"></ul>
+    </section>
   </div>
 </main>
 
