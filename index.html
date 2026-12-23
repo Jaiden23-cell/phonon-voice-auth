@@ -15,7 +15,6 @@
 <header class="top">
   <div class="brand"><img class="brand-mark" src="/favicon.svg" alt="" width="22" height="22">Voxly</div>
   <div class="top-right">
-    <div class="status" id="status" role="status"><i aria-hidden="true"></i><span id="statusText">connecting</span></div>
     <nav class="account-nav" id="accountNav" aria-label="Account"><a class="account-link" href="/signup">Sign in</a></nav>
   </div>
 </header>
@@ -111,11 +110,6 @@
         <h2 class="history-title" id="historyTitle">History</h2>
         <p class="history-sub">Signed-in clips are saved to your private storage. Signed-out clips are not saved.</p>
       </div>
-      <div class="history-usage" id="historyUsage" hidden>
-        <span class="history-usage-text" id="historyUsageText">0 MB of 200 MB</span>
-        <div class="usage-bar" id="historyUsageBar" role="progressbar" aria-label="Storage used" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="historyUsageFill"></span></div>
-        <span class="history-count" id="historyCount"></span>
-      </div>
     </div>
 
     <div class="history-signed-out" id="historySignedOut" hidden>
@@ -132,7 +126,6 @@
   </section>
 
   <footer class="foot">
-    <p>Voxly, powered by the Phonon 31M model by Gradium, Apache 2.0. Runs on the Azula sandbox on one CPU core, with no GPU.</p>
     <p class="foot-links"><a href="/docs">API docs</a> · <a href="/account">Account</a> · <a href="/#history">History</a></p>
   </footer>
 </main>
