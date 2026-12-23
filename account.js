@@ -202,7 +202,7 @@
     stopAccountAudio();
     accountClips = [];
     accountClipList.textContent = "";
-    accountUsage.hidden = true;
+    if (accountUsage) accountUsage.hidden = true;
     accountClipsEmpty.hidden = true;
     clearStorageError();
   }
@@ -250,7 +250,7 @@
   }
 
   function renderUsage(usage) {
-    if (!usage) return;
+    if (!usage || !accountUsage || !accountUsageText || !accountUsageFill || !accountUsageBar || !accountUsageCount) return;
     accountUsage.hidden = false;
     accountUsageText.textContent = formatUsage(usage);
     const pct = Math.max(0, Math.min(100, Number(usage.percent) || 0));
