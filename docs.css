@@ -243,14 +243,62 @@ td code { white-space: nowrap; }
 
 @media (max-width: 700px) {
   .docs-main { padding: 28px 20px 44px; }
-  .top { padding: 20px 20px 0; }
+  .top { padding: 20px 20px 0; flex-wrap: wrap; row-gap: 10px; }
+  .page-nav { flex-wrap: wrap; gap: 14px; font-size: 13.5px; }
   .docs-facts { grid-template-columns: 1fr; padding: 15px 16px; }
   .docs-lede { font-size: 16px; }
   .docs-cta .btn { width: 100%; }
-  .page-nav { gap: 14px; font-size: 13.5px; }
-  .code-block pre { font-size: 12px; padding: 13px; }
-  table { min-width: 480px; }
-  th, td { padding: 9px 11px; }
+  .doc-section h1, .doc-section h2 { overflow-wrap: anywhere; }
+  .doc-section p, .voice-names { overflow-wrap: anywhere; }
+  .code-block pre {
+    font-size: 12px;
+    padding: 13px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+    overflow-x: visible;
+  }
+  /* Tables become stacked cards so no column is cut off on a phone. */
+  .table-wrap {
+    overflow-x: visible;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+  .table-wrap table {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    font-size: 13.5px;
+  }
+  .table-wrap thead { display: none; }
+  .table-wrap tbody { display: block; }
+  .table-wrap tr {
+    display: block;
+    margin: 0 0 10px;
+    padding: 10px 12px;
+    border: 1.5px solid var(--line);
+    border-radius: 8px;
+    background: var(--panel);
+  }
+  .table-wrap td {
+    display: block;
+    padding: 4px 0;
+    border: 0;
+    overflow-wrap: anywhere;
+  }
+  .table-wrap td::before {
+    content: attr(data-label);
+    display: block;
+    margin-bottom: 1px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--faint);
+  }
+  .table-wrap td code { white-space: normal; overflow-wrap: anywhere; }
 }
 
 @media (max-width: 380px) {
