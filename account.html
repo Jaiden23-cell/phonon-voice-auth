@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Account · Phonon 31M</title>
-<meta name="description" content="Create and manage Phonon Voice API keys.">
+<title>Account · Voxly</title>
+<meta name="description" content="Create and manage Voxly API keys.">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-32x32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -14,7 +14,7 @@
 </head>
 <body>
 <header class="top">
-  <a class="brand" href="/"><img class="brand-mark" src="/favicon.svg" alt="" width="22" height="22">Phonon 31M</a>
+  <a class="brand" href="/"><img class="brand-mark" src="/favicon.svg" alt="" width="22" height="22">Voxly</a>
   <nav class="page-nav" aria-label="Site">
     <a href="/">Voice</a>
     <a href="/docs">Docs</a>
@@ -27,7 +27,7 @@
   <section id="signedOutPanel" class="panel signed-out-panel" hidden>
     <p class="eyebrow">Account</p>
     <h1 class="page-title">Sign in to manage <em>API keys.</em></h1>
-    <p class="page-lede">API keys are tied to your Phonon account. Sign in to create a key, check usage, or revoke a key.</p>
+    <p class="page-lede">API keys are tied to your Voxly account. Sign in to create a key, check usage, or revoke a key.</p>
     <div class="signed-out-actions">
       <a class="btn btn-primary" href="/signup">Sign in or create an account</a>
       <a class="btn btn-ghost" href="/docs">Read the API docs</a>
@@ -54,7 +54,7 @@
         <code class="new-key" id="newKeyValue"></code>
         <button type="button" class="btn btn-primary btn-copy" id="copyNewKey">Copy key</button>
       </div>
-      <p class="hint">Phonon stores only a hash of this key. If you lose it, revoke it and create a new one.</p>
+      <p class="hint">Voxly stores only a hash of this key. If you lose it, revoke it and create a new one.</p>
     </section>
 
     <!-- Create key -->
@@ -83,7 +83,7 @@
       <div class="panel-head">
         <div>
           <h2 class="panel-title" id="snippetTitle">Use it with OpenAI</h2>
-          <p class="panel-sub">Point any OpenAI client at Phonon. Use model <code class="inline-code">phonon-31m</code>.</p>
+          <p class="panel-sub">Point any OpenAI client at Voxly. Use model <code class="inline-code">phonon-31m</code>.</p>
         </div>
         <a class="doc-link" href="/docs">Full API docs →</a>
       </div>
@@ -107,7 +107,7 @@ client = OpenAI(
 with client.audio.speech.with_streaming_response.create(
     model="phonon-31m",
     voice="nova",
-    input="Hello from Phonon!",
+    input="Hello from Voxly!",
 ) as response:
     response.stream_to_file("speech.mp3")</code></pre>
       </div>
@@ -147,7 +147,7 @@ with client.audio.speech.with_streaming_response.create(
 </main>
 
 <footer class="page-foot">
-  <p>Phonon 31M · <a href="/docs">API docs</a> · <a href="/account">Account</a> · <a href="/">Voice</a></p>
+  <p>Voxly · <a href="/docs">API docs</a> · <a href="/account">Account</a> · <a href="/">Voice</a></p>
 </footer>
 
 <script src="/vendor/better-auth-client.js"></script>
