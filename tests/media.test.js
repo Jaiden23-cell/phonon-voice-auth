@@ -18,7 +18,7 @@ const HERE = path.dirname(fileURLToPath(import.meta.url));
 
 function speakRequest(body, cookie) {
   const headers = { "content-type": "application/json" };
-  if (cookie) headers.cookie = account.cookie;
+  if (cookie) headers.cookie = cookie;
   return {
     method: "POST",
     headers,
@@ -49,7 +49,6 @@ async function setup(env = {}, options = {}) {
     },
   };
 }
-
 
 test("media folder naming uses GitHub login, email fallback and safe characters", () => {
   assert.equal(buildUserFolder({ githubLogin: "Jaiden23-cell" }, "user-123"), "jaiden23-cell");
@@ -318,18 +317,6 @@ test("quotas: user and admin limits, exact byte accounting, 413 before audio", a
     // Exact fit is allowed.
     const exact = await service.saveGenerated({
       userId: user.user.id,
-      buffer: Buffer.alloc(60, 1),
-      format: "mp3",
-      text: "first",
-      source: "web",
-    });
-    assert.equal(exact.bytes, 60);
-    assert.equal(exact.storageUsedBytes, 120);
-    assert.equal(service.usedBytes(user.user.id), 120);
-    assert.equal(service.clipCount(user.user.id), 2);
-    // Exact fit is allowed.
-    const exact = await service.saveGenerated({
-      userId: user.user.id,
       buffer: Buffer.alloc(40, 3),
       format: "mp3",
       text: "exact",
@@ -411,7 +398,7 @@ test("S3 failure blocks signed-in speak and API audio and leaves no media row", 
       },
       body: JSON.stringify({ model: "phonon-31m", input: "Will not be saved." }),
     });
-    assert.equal(apiRes.status, 404);
+    assert.equal(apiRes.status, 502);
     const apiBody = await apiRes.json();
     assert.equal(apiBody.error.code, "storage_error");
     assert.equal(s.ctx.db.prepare("SELECT COUNT(*) AS n FROM media").get().n, 0);
